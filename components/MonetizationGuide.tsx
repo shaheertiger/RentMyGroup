@@ -55,14 +55,14 @@ export const MonetizationGuide: React.FC<{ onOpenModal: (role: Role) => void }> 
   const [previewPlatform, setPreviewPlatform] = useState<'facebook' | 'linkedin' | 'twitter'>('facebook');
 
   useEffect(() => {
-    document.title = "How to Make Money From Facebook Groups (Without Killing Trust)";
+    document.title = "How to Make Money From Facebook Groups in 2026 (Without Killing Trust)";
     window.scrollTo(0, 0);
   }, []);
 
   const handleShare = () => {
     if (navigator.share) {
       navigator.share({
-        title: 'Facebook Group Monetization Blueprint',
+        title: 'Facebook Group Monetization Blueprint 2026',
         text: 'Learn how to earn passive income from your communities safely.',
         url: window.location.href,
       });
@@ -87,7 +87,7 @@ export const MonetizationGuide: React.FC<{ onOpenModal: (role: Role) => void }> 
           </nav>
           
           <h1 className="text-4xl md:text-7xl lg:text-8xl font-display font-black tracking-tight leading-[1.05] mb-12 max-w-5xl mx-auto">
-            How to Make Money From Facebook Groups <br />
+            How to Make Money From Facebook Groups in 2026 <br />
             <span className="text-transparent bg-clip-text bg-gradient-to-r from-indigo-400 via-blue-400 to-indigo-300 italic">(Without Killing Trust)</span>
           </h1>
           
@@ -190,7 +190,7 @@ export const MonetizationGuide: React.FC<{ onOpenModal: (role: Role) => void }> 
         <div className="max-w-7xl mx-auto px-6">
           <div className="text-center mb-24">
             <span className="text-indigo-600 font-black uppercase tracking-[0.3em] text-xs mb-4 block">Proven Methods</span>
-            <h2 className="text-5xl md:text-6xl font-display font-black text-slate-900 tracking-tight">The 6 Ways to Earn</h2>
+            <h2 className="text-5xl md:text-6xl font-display font-black text-slate-900 tracking-tight">The 6 Ways to Earn in 2026</h2>
           </div>
 
           <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-8">
@@ -303,7 +303,7 @@ export const MonetizationGuide: React.FC<{ onOpenModal: (role: Role) => void }> 
                          <Sparkles size={14} fill="white" /> Strategy Guide
                       </div>
                       <h3 className="text-4xl md:text-5xl font-display font-black text-white leading-tight tracking-tight max-w-2xl drop-shadow-lg">
-                         Monetizing <span className="text-indigo-400 underline decoration-indigo-400/30 underline-offset-8">Local Communities</span> <br /> the Right Way.
+                         Monetizing <span className="text-indigo-400 underline decoration-indigo-400/30 underline-offset-8">Local Communities</span> <br /> the Right Way in 2026.
                       </h3>
                    </div>
                    

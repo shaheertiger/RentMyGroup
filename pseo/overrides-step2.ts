@@ -144,6 +144,7 @@ export const STEP2_OVERRIDES: Record<string, (base: PageOverride | undefined) =>
   'whatsapp/rules/study-group': (base) => ({
     ...base,
     metaTitle: `WhatsApp Study Group Rules: ${STUDY_GROUP_RULES.length} Rules to Copy (Short List)`,
+    exactTitle: true,
     h1: 'WhatsApp Study Group Rules',
     answer: `WhatsApp study group rules keep the chat for notes, doubts and exam prep. Copy the ${STUDY_GROUP_RULES.length}-rule short list below and pin it.`,
     lead: { label: `Best pick: ${STUDY_GROUP_RULES.length} study group rules (short list)`, text: `📚 *[Subject / Exam] Study Group Rules*\n${numbered(STUDY_GROUP_RULES)}`, note: 'Pin this message, and paste the first 4 rules into the group description.' },
@@ -222,6 +223,7 @@ export const STEP2_OVERRIDES: Record<string, (base: PageOverride | undefined) =>
   'whatsapp/rules': (base) => ({
     ...base,
     metaTitle: `WhatsApp Group Rules and Regulations: ${FULL_CHAT_RULES.length} Rules to Copy (Chat, Class, Study)`,
+    exactTitle: true,
     h1: 'WhatsApp Group Chat Rules and Regulations',
     metaDescription: `WhatsApp group chat rules and regulations: a short list, the full ${FULL_CHAT_RULES.length}-rule version, class and study group rules, funny rules, and how to pin them on Android and iPhone.`,
     answer: 'WhatsApp group rules are the dos and don\'ts every member agrees to. Post them in the group description or as a pinned message so everyone sees them.',

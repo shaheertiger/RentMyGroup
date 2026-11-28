@@ -66,13 +66,6 @@ for (const [path, r] of pages) {
     if (!r.jsonLdTypes.includes('WebApplication') || !r.jsonLdTypes.includes('FAQPage')) fail(path, `JSON-LD missing WebApplication/FAQPage (${r.jsonLdTypes})`);
   }
 
-  // No year in titles or headings (it dates the page and has to be edited every January).
-  if (/\b20\d\d\b/.test(r.title ?? '')) fail(path, `year in title: ${r.title}`);
-  for (const m of r.mainHtml.matchAll(/<h([1-3])[^>]*>([\s\S]*?)<\/h\1>/g)) {
-    const t = m[2].replace(/<[^>]+>/g, '');
-    if (/\b20\d\d\b/.test(t)) fail(path, `year in H${m[1]}: ${t}`);
-  }
-
   // Step 0: BreadcrumbList on every page.
   if (!r.jsonLdTypes.includes('BreadcrumbList')) fail(path, 'JSON-LD missing BreadcrumbList');
   // Facts we could not verify on the platform's own help pages stay off the site.

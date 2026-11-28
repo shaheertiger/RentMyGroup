@@ -24,7 +24,7 @@ export const blogPosts: BlogPostData[] = [
   {
     slug: 'how-to-make-money-from-a-facebook-group',
     title: 'How to Make Money From a Facebook Group',
-    metaTitle: 'How to Make Money From a Facebook Group | Rent My Group',
+    metaTitle: 'How to Make Money From a Facebook Group in 2025 | Rent My Group',
     metaDescription: 'Learn 5 proven ways to make money from your Facebook group through sponsorships, cover photo ads, pinned posts, and more. Real earnings data included.',
     category: 'For Group Owners',
     readTime: '8 min read',
@@ -131,7 +131,7 @@ export const blogPosts: BlogPostData[] = [
   {
     slug: 'how-to-monetize-a-whatsapp-group',
     title: 'How to Monetize a WhatsApp Group',
-    metaTitle: 'How to Monetize a WhatsApp Group | Rent My Group',
+    metaTitle: 'How to Monetize a WhatsApp Group in 2025 | Rent My Group',
     metaDescription: 'Learn how to earn money from your WhatsApp group through approved sponsorships and promotions — without spamming your members or breaking trust.',
     category: 'For Group Owners',
     readTime: '7 min read',
@@ -526,7 +526,7 @@ export const blogPosts: BlogPostData[] = [
   {
     slug: 'best-ways-facebook-group-admins-earn-money',
     title: 'Best Ways for Facebook Group Admins to Earn Money',
-    metaTitle: 'Best Ways for Facebook Group Admins to Earn Money | Rent My Group',
+    metaTitle: 'Best Ways for Facebook Group Admins to Earn Money in 2025 | Rent My Group',
     metaDescription: 'Discover 7 proven ways Facebook group admins can earn money from their communities — from sponsored posts to digital products. Ranked by earning potential.',
     category: 'For Group Owners',
     readTime: '9 min read',
@@ -1047,7 +1047,7 @@ export const blogPosts: BlogPostData[] = [
   {
     slug: 'facebook-group-sponsorship-guide-for-admins',
     title: 'Facebook Group Sponsorship Guide for Admins',
-    metaTitle: 'Facebook Group Sponsorship Guide for Admins | Rent My Group',
+    metaTitle: 'Facebook Group Sponsorship Guide for Admins 2025 | Rent My Group',
     metaDescription: 'The complete guide to Facebook group sponsorships for admins. Learn how to set up, find sponsors, create packages, manage relationships, and get paid.',
     category: 'For Group Owners',
     readTime: '12 min read',

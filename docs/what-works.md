@@ -33,21 +33,14 @@ Baselines are Search Console, Nov 1–28. "n/a" means the page was not broken ou
 | --- | --- | --- | --- | --- | --- | --- | --- |
 | 2026-11-28 | /templates/whatsapp-group-description | WhatsApp Group Description Examples: 200+ to Copy & Paste (2026) | Group Description for WhatsApp: 14 Examples to Copy (Family, Church, Study) | 1,000 | 10 | #7.0 | deploy + 14 days |
 | 2026-11-28 | /templates/whatsapp-group-description/family | Family Group Description for WhatsApp: 20+ Examples to Copy (2026) | Family Group Description for WhatsApp: 28 Examples to Copy | 275 | 3 | #6.3 | deploy + 14 days |
-| 2026-11-28 | /templates/whatsapp-group-welcome-message/family | Family WhatsApp Group Welcome Message: 20+ Examples to Copy (2026) | Family WhatsApp Group Welcome Message: 20+ Examples to Copy (year removed only): added H2 "Welcome to the Family Group: Messages to Send" + 5 templates | 304 | 3 | #6.7 | deploy + 14 days |
+| 2026-11-28 | /templates/whatsapp-group-welcome-message/family | (unchanged) Family WhatsApp Group Welcome Message: 20+ Examples to Copy (2026) | (unchanged): added H2 "Welcome to the Family Group: Messages to Send" + 5 templates | 304 | 3 | #6.7 | deploy + 14 days |
 | 2026-11-28 | /templates/whatsapp-group-rules/study-group | Study Group WhatsApp Group Rules: 4 Examples to Copy & Paste (2026) | WhatsApp Study Group Rules: 10 Rules to Copy (Short List) | n/a ("whatsapp study group rules": 9, #7.8) | n/a | n/a | deploy + 14 days |
 | 2026-11-28 | /templates/group-description | Group Description: What It Is + 30 Examples to Copy (2026) | Group Description Examples: 33 Ideas for WhatsApp, Facebook and Telegram | 105 | 0 | #5.3 | deploy + 14 days |
 | 2026-11-28 | /templates/whatsapp-group-introduction-message | WhatsApp Group Introduction Message: 25 Samples (Self, Admin, Business) | WhatsApp Group Introduction Message: 25 Examples (Admin, Self-Intro, New Member) | 70 | 0 | #7.4 | deploy + 14 days |
 | 2026-11-28 | /templates/whatsapp-group-rules | WhatsApp Group Rules: 4 Templates + 56 Niche Examples to Copy (2026) | WhatsApp Group Rules and Regulations: 20 Rules to Copy (Chat, Class, Study) | 8 | 0 | #7.6 | deploy + 14 days |
 | 2026-11-28 | /how-to/discord/link | How to Create a Discord Invite Link and Find Servers to Join | How to Get a Discord Server Link (Invite Link in 3 Steps) | 1,074 | 2 | #16.3 | deploy + 14 days |
 
-**Not reworded** (they rank #1–4): WhatsApp welcome/church (#4.1), description/church (#4.2), rules/family (#3.9), description/jobs (#3.7), description/teachers (#3.3), welcome/islamic (#3.2). Their titles lost only the "(2026)" suffix in the year strip below.
-
-### 2026-11-28: Years removed from every title and heading (owner's instruction)
-
-- **Titles:** "(2026)" removed from 356 page titles. These are the generated template titles, the 8 money pages and 4 how-to/guide titles; "(2026 Rules)" became "(Current Rules)". Four blog titles said "in 2025" or "2025"; the year is removed. That includes the 6 pages ranking #1–4 above: only the suffix went, the wording is unchanged.
-- **H1:** "Facebook Group Monetization in 2026: The Complete Guide" is now "Facebook Group Monetization: The Complete Guide". The URL `/how-to-make-money-from-facebook-groups-2026` is unchanged.
-- **Build check:** fails on any year in a title or an H1–H3.
-- **Judging:** compare these pages' CTR 14 days after deploy against Nov 1–28. A year in a title can lift CTR, so a sitewide CTR drop on the stripped pages is the signal to revisit.
+**Not retitled** (they rank #1–4): WhatsApp welcome/church (#4.1), description/church (#4.2), rules/family (#3.9), description/jobs (#3.7), description/teachers (#3.3), welcome/islamic (#3.2).
 
 **What else changed on these pages:**
 - **Description parent:** new H1 and first sentence ("A group description in WhatsApp is…"), an audience grid linking all 56 description pages near the top, an H2 "Best Group Description for WhatsApp (Short and Long)" with 9 new templates, and an H2 "How to Add a Group Description on WhatsApp".

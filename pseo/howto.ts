@@ -43,7 +43,7 @@ const guides: HowTo[] = [
   {
     platform: 'facebook', slug: 'create',
     h1: 'How to Create a Facebook Group (Phone and Desktop)',
-    metaTitle: 'How to Create a Facebook Group: Step-by-Step',
+    metaTitle: 'How to Create a Facebook Group: Step-by-Step (2026)',
     desc: 'How to create a group on Facebook from the app or a computer: name it, choose privacy, invite members, and set it up so people actually join.',
     answer: 'To create a Facebook group, go to Groups, tap Create (or "+ Create new group" on desktop), enter a name, choose Public or Private, invite a few people, and tap Create. The whole thing takes about two minutes.',
     steps: [
@@ -171,7 +171,7 @@ const guides: HowTo[] = [
   {
     platform: 'facebook', slug: 'private-public',
     h1: 'Private vs Public Facebook Groups: How to Change Privacy',
-    metaTitle: 'How to Make a Facebook Group Private or Public (Current Rules)',
+    metaTitle: 'How to Make a Facebook Group Private or Public (2026 Rules)',
     desc: 'The difference between public, private, and hidden Facebook groups, how to change a group\'s privacy, and how to find private groups.',
     answer: 'Admins change privacy in Settings → Privacy. Public groups can switch to private. Since Meta\'s late-2025 update, private groups can also switch to public: members are notified and content posted while the group was private stays private.',
     steps: [
@@ -517,7 +517,7 @@ const guides: HowTo[] = [
   {
     platform: 'whatsapp', slug: 'limit',
     h1: 'WhatsApp Group Limit: How Many Members Can a Group Have?',
-    metaTitle: 'WhatsApp Group Limit: Members, Name Length and Pinned Messages',
+    metaTitle: 'WhatsApp Group Limit 2026: Members, Name Length and Pinned Messages',
     desc: 'WhatsApp group limits: maximum members, group name and description length, pinned messages, and what to use for bigger audiences.',
     answer: 'A WhatsApp group can have up to 1,024 members. Group names can be up to 100 characters ([WhatsApp Help Center](https://faq.whatsapp.com/3242937609289432)); WhatsApp does not publish a limit for descriptions. For larger audiences, use a Community (which groups several groups) or a Channel.',
     steps: [],
@@ -761,7 +761,7 @@ const guides: HowTo[] = [
   {
     platform: 'whatsapp', slug: 'community-vs-group',
     h1: 'WhatsApp Community vs Group: Differences and Which to Use',
-    metaTitle: 'WhatsApp Community vs Group: Key Differences',
+    metaTitle: 'WhatsApp Community vs Group: Key Differences (2026)',
     desc: 'The difference between a WhatsApp Community and a WhatsApp group, which one to use, and how to create a community and add your existing groups to it.',
     answer: 'A WhatsApp group is one chat where members talk to each other (up to 1,024 people). A WhatsApp Community links several related groups under one name, with an announcements group that admins use to message everyone at once. Use a group for one conversation. Use a community when you run several groups for the same school, building, business, or club.',
     table: {
@@ -1033,7 +1033,7 @@ const guides: HowTo[] = [
   {
     platform: 'discord', slug: 'custom-invite-link',
     h1: 'How to Get a Custom Discord Invite Link (Vanity URL)',
-    metaTitle: 'Custom Discord Invite Link: Vanity URL and Permanent Invites',
+    metaTitle: 'Custom Discord Invite Link: Vanity URL and Permanent Invites (2026)',
     desc: 'How to get a custom Discord invite link like discord.gg/yourname, what it costs in server boosts, and how to make a permanent invite link without boosts.',
     answer: 'A custom Discord invite link (a vanity URL like discord.gg/yourname) is a Level 3 Server Boost perk: the server needs 14 boosts. Without that, the closest option is a regular invite set to never expire with no use limit, which keeps working until you delete it.',
     table: {
