@@ -1,4 +1,4 @@
-import React, { useEffect } from 'react';
+import React from 'react';
 import { ArrowRight, Clock, ChevronRight, BookOpen, Tag } from 'lucide-react';
 import { Button } from './Button.tsx';
 import { Role } from '../types.ts';
@@ -149,25 +149,7 @@ export const BlogPost: React.FC<BlogPostProps> = ({ slug, onOpenModal, onNavigat
   const post = getBlogPost(slug);
   const related = getRelatedPosts(slug, 3);
 
-  // Inject JSON-LD Article schema
-  useEffect(() => {
-    if (!post) return;
-    const script = document.createElement('script');
-    script.type = 'application/ld+json';
-    script.id = `blog-post-ld-${slug}`;
-    script.text = JSON.stringify({
-      "@context": "https://schema.org",
-      "@type": "Article",
-      "headline": post.title,
-      "description": post.metaDescription,
-      "author": { "@type": "Organization", "name": "Rent My Group" },
-      "publisher": { "@type": "Organization", "name": "Rent My Group", "url": "https://rentmygroup.com" },
-      "datePublished": post.publishDate,
-      "url": `https://rentmygroup.com/blog/${post.slug}`,
-    });
-    document.head.appendChild(script);
-    return () => { document.getElementById(`blog-post-ld-${slug}`)?.remove(); };
-  }, [slug, post]);
+  // Article + BreadcrumbList JSON-LD is written into the prerendered HTML (entry-server.tsx).
 
   if (!post) {
     return (

@@ -71,8 +71,14 @@ export interface PseoPageData {
   metaTitle: string;
   metaDescription: string;
   intro: string;
-  /** Template pages: the single best example, shown in a copy box directly under the H1. */
+  /** Template pages: one short sentence under the H1 that answers the search (mobile: above the fold). */
+  answer?: string;
+  /** Template pages: the single best example, shown in a copy box directly under the answer line. */
   lead?: PseoCopy;
+  /** Template pages: the next two examples, shown right after the lead (before the intro). */
+  top?: PseoCopy[];
+  /** Shown next to each template's character count (only when the platform publishes the limit on its own help pages). */
+  charLimit?: number;
   breadcrumbs: PseoLink[];
   blocks: PseoBlock[];
   faq: PseoFaq[];

@@ -44,32 +44,62 @@ const Rich: React.FC<{ text: string; onNavigate: (p: string) => void }> = ({ tex
   return <>{out}</>;
 };
 
-const CopyBlock: React.FC<{ label: string; text: string; note?: string; best?: boolean }> = ({ label, text, note, best }) => {
+/** Characters as people see them (an emoji counts as one), so the count matches what the app shows. */
+const charCount = (text: string) => {
+  const Seg = (Intl as unknown as { Segmenter?: new (l: string, o: { granularity: string }) => { segment: (s: string) => Iterable<unknown> } }).Segmenter;
+  return Seg ? Array.from(new Seg('en', { granularity: 'grapheme' }).segment(text)).length : Array.from(text).length;
+};
+
+/** Copies plain text (emoji and line breaks kept). Falls back to a hidden textarea for in-app browsers without the Clipboard API. */
+async function copyText(text: string): Promise<boolean> {
+  try {
+    if (navigator.clipboard && window.isSecureContext) { await navigator.clipboard.writeText(text); return true; }
+  } catch { /* fall through */ }
+  try {
+    const ta = document.createElement('textarea');
+    ta.value = text;
+    ta.setAttribute('readonly', '');
+    ta.style.position = 'fixed';
+    ta.style.opacity = '0';
+    document.body.appendChild(ta);
+    ta.select();
+    ta.setSelectionRange(0, text.length);
+    const ok = document.execCommand('copy');
+    document.body.removeChild(ta);
+    return ok;
+  } catch {
+    return false;
+  }
+}
+
+const CopyBlock: React.FC<{ label: string; text: string; note?: string; best?: boolean; compact?: boolean; limit?: number }> = ({ label, text, note, best, compact, limit }) => {
   const [copied, setCopied] = useState(false);
   const copy = async () => {
-    try {
-      await navigator.clipboard.writeText(text);
+    if (await copyText(text)) {
       setCopied(true);
       setTimeout(() => setCopied(false), 2000);
-    } catch {
-      /* clipboard blocked: user can still select the text */
     }
   };
+  const chars = charCount(text);
   return (
-    <div className={`my-6 rounded-2xl border bg-white shadow-sm overflow-hidden ${best ? 'border-indigo-300 ring-4 ring-indigo-50' : 'border-slate-200'}`} data-copy-box={best ? 'lead' : 'example'}>
-      <div className="flex items-center justify-between gap-4 px-5 py-3 bg-slate-50 border-b border-slate-200">
+    <div className={`${compact ? 'my-4' : 'my-6'} rounded-2xl border bg-white shadow-sm overflow-hidden ${best ? 'border-indigo-300 ring-4 ring-indigo-50' : 'border-slate-200'}`} data-copy-box={best ? 'lead' : 'example'}>
+      <div className="flex items-center justify-between gap-3 px-4 py-2.5 md:px-5 md:py-3 bg-slate-50 border-b border-slate-200">
         {best ? <p className="text-sm font-black text-slate-900">{label}</p> : <h3 className="text-sm font-black text-slate-900">{label}</h3>}
         <button
           type="button"
           onClick={copy}
-          className="shrink-0 inline-flex items-center justify-center gap-1.5 w-[5.75rem] h-9 text-sm font-black text-white bg-indigo-600 rounded-lg hover:bg-indigo-700 transition-colors"
-          aria-label={`Copy: ${label}`}
+          className="shrink-0 inline-flex items-center justify-center gap-1.5 w-[5.75rem] h-10 text-sm font-black text-white bg-indigo-600 rounded-lg hover:bg-indigo-700 transition-colors"
+          aria-label={copied ? `Copied: ${label}` : `Copy: ${label}`}
+          aria-live="polite"
         >
           {copied ? <><Check size={15} aria-hidden="true" /> Copied</> : <><Copy size={15} aria-hidden="true" /> Copy</>}
         </button>
       </div>
-      <pre className="px-5 py-4 whitespace-pre-wrap break-words font-sans text-[15px] leading-relaxed text-slate-700">{text}</pre>
-      {note && <p className="px-5 pb-4 text-xs font-semibold text-slate-500">{note}</p>}
+      <pre className="px-4 py-3 md:px-5 md:py-4 whitespace-pre-wrap break-words font-sans text-[15px] leading-relaxed text-slate-700">{text}</pre>
+      <div className="flex items-start justify-between gap-4 px-4 pb-3 md:px-5 md:pb-4">
+        {note ? <p className="text-xs font-semibold text-slate-500">{note}</p> : <span />}
+        <p className="shrink-0 text-xs font-bold text-slate-500 tabular-nums" data-char-count={chars}>{chars.toLocaleString('en-US')}{limit ? ` / ${limit.toLocaleString('en-US')}` : ''} characters</p>
+      </div>
     </div>
   );
 };
@@ -95,7 +125,7 @@ const LinkGrid: React.FC<{ heading?: string; links: PseoLink[]; onNavigate: (p: 
   </div>
 );
 
-const Block: React.FC<{ block: PseoBlock; onOpenModal: (r: Role) => void; onNavigate: (p: string) => void }> = ({ block: b, onOpenModal, onNavigate }) => {
+const Block: React.FC<{ block: PseoBlock; onOpenModal: (r: Role) => void; onNavigate: (p: string) => void; limit?: number }> = ({ block: b, onOpenModal, onNavigate, limit }) => {
   switch (b.type) {
     case 'h2': return <h2 id={b.id} className="text-2xl md:text-3xl font-display font-black text-slate-900 tracking-tight mt-12 mb-5 leading-snug scroll-mt-28">{b.content}</h2>;
     case 'h3': return <h3 className="text-xl font-display font-black text-slate-800 tracking-tight mt-8 mb-3">{b.content}</h3>;
@@ -148,7 +178,7 @@ const Block: React.FC<{ block: PseoBlock; onOpenModal: (r: Role) => void; onNavi
           </table>
         </div>
       );
-    case 'copy': return <CopyBlock label={b.label} text={b.text} note={b.note} />;
+    case 'copy': return <CopyBlock label={b.label} text={b.text} note={b.note} limit={limit} />;
     case 'calculator': return <EarningsCalculator mode={b.mode} platform={b.platform} />;
     case 'calculator-teaser':
       return (
@@ -284,11 +314,12 @@ export const PseoPage: React.FC<Props> = ({ path, onOpenModal, onNavigate }) => 
     );
   }
 
+  const isTemplate = page.family === 'templates' && !!page.lead;
   return (
-    <article className="pt-28 md:pt-36 pb-16">
+    <article className={`${isTemplate ? 'pt-24' : 'pt-28'} md:pt-36 pb-16`}>
       <header className="px-4 md:px-6">
         <div className="max-w-3xl mx-auto">
-          {page.breadcrumbs.length > 1 && <nav aria-label="Breadcrumb" className="mb-6">
+          {page.breadcrumbs.length > 1 && <nav aria-label="Breadcrumb" className={isTemplate ? 'mb-3 md:mb-6' : 'mb-6'}>
             <ol className="flex flex-wrap items-center gap-1.5 text-xs font-bold text-slate-600">
               {page.breadcrumbs.map((b, i) => (
                 <li key={b.path} className="flex items-center gap-1.5">
@@ -300,17 +331,19 @@ export const PseoPage: React.FC<Props> = ({ path, onOpenModal, onNavigate }) => 
               ))}
             </ol>
           </nav>}
-          <p className="text-[11px] font-black uppercase tracking-widest text-indigo-700 mb-4">{page.eyebrow}</p>
-          <h1 className="text-3xl md:text-5xl font-display font-black text-slate-900 tracking-tight leading-[1.1] mb-6">{page.h1}</h1>
-          {page.lead && <CopyBlock label={page.lead.label} text={page.lead.text} note={page.lead.note} best />}
-          <p className="text-lg md:text-xl text-slate-600 font-medium leading-relaxed"><Rich text={page.intro} onNavigate={onNavigate} /></p>
+          <p className={`text-[11px] font-black uppercase tracking-widest text-indigo-700 mb-4 ${isTemplate ? 'hidden md:block' : ''}`}>{page.eyebrow}</p>
+          <h1 className={`${isTemplate ? 'text-[1.65rem] leading-tight mb-2 md:mb-4' : 'text-3xl leading-[1.1] mb-6'} md:text-5xl md:leading-[1.1] font-display font-black text-slate-900 tracking-tight`}>{page.h1}</h1>
+          {page.answer && <p className="text-base md:text-lg text-slate-700 font-semibold leading-snug" data-answer><Rich text={page.answer} onNavigate={onNavigate} /></p>}
+          {page.lead && <CopyBlock label={page.lead.label} text={page.lead.text} note={page.lead.note} best compact limit={page.charLimit} />}
+          {page.top?.map((c) => <CopyBlock key={c.label} label={c.label} text={c.text} note={c.note} compact limit={page.charLimit} />)}
+          <p className={`${isTemplate ? 'mt-6 text-base md:text-xl' : 'text-lg md:text-xl'} text-slate-600 font-medium leading-relaxed`}><Rich text={page.intro} onNavigate={onNavigate} /></p>
           <p className="mt-4 text-xs font-bold text-slate-600">Updated {new Date(page.updated + 'T00:00:00Z').toLocaleDateString('en-US', { month: 'long', year: 'numeric', timeZone: 'UTC' })}</p>
         </div>
       </header>
 
       <div className="px-4 md:px-6 mt-6">
         <div className="max-w-3xl mx-auto">
-          {page.blocks.map((b, i) => <Block key={i} block={b} onOpenModal={onOpenModal} onNavigate={onNavigate} />)}
+          {page.blocks.map((b, i) => <Block key={i} block={b} onOpenModal={onOpenModal} onNavigate={onNavigate} limit={page.charLimit} />)}
 
           {page.faq.length > 0 && (
             <section className="mt-12">
