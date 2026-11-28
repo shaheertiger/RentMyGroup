@@ -19,7 +19,6 @@ const FAQ = lazy(() => import('./components/FAQ.tsx').then(m => ({ default: m.FA
 const CTA = lazy(() => import('./components/CTA.tsx').then(m => ({ default: m.CTA })));
 const Footer = lazy(() => import('./components/Footer.tsx').then(m => ({ default: m.Footer })));
 const WaitlistModal = lazy(() => import('./components/WaitlistModal.tsx').then(m => ({ default: m.WaitlistModal })));
-const FOMOToast = lazy(() => import('./components/FOMOToast.tsx').then(m => ({ default: m.FOMOToast })));
 const StickyCTA = lazy(() => import('./components/StickyCTA.tsx').then(m => ({ default: m.StickyCTA })));
 const FacebookGroupAdvertising = lazy(() => import('./components/FacebookGroupAdvertising.tsx').then(m => ({ default: m.FacebookGroupAdvertising })));
 const WhatsAppGroupAdvertising = lazy(() => import('./components/WhatsAppGroupAdvertising.tsx').then(m => ({ default: m.WhatsAppGroupAdvertising })));
@@ -369,7 +368,6 @@ const App: React.FC = () => {
           role={modal.role}
           onClose={closeModal}
         />
-        <FOMOToast />
         <StickyCTA onOpenModal={openModal} />
       </Suspense>
       <Analytics />

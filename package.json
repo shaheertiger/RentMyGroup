@@ -5,8 +5,9 @@
   "type": "module",
   "scripts": {
     "dev": "vite",
-    "build": "tsc && vite build && vite build --ssr entry-server.tsx --outDir dist-ssr && node scripts/prerender.mjs",
-    "preview": "vite preview"
+    "build": "tsc && vite build && vite build --ssr entry-server.tsx --outDir dist-ssr && node scripts/prerender.mjs && node scripts/seo/check.mjs",
+    "preview": "vite preview",
+    "seo:report": "node scripts/seo/check.mjs --report"
   },
   "dependencies": {
     "@vercel/analytics": "^2.0.1",

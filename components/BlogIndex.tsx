@@ -76,9 +76,7 @@ export const BlogIndex: React.FC<BlogIndexProps> = ({ onOpenModal, onNavigate })
                       Featured
                     </span>
                   </div>
-                  <h2 className="text-2xl md:text-3xl font-display font-black text-slate-900 tracking-tight leading-snug group-hover:text-indigo-600 transition-colors">
-                    {featured.title}
-                  </h2>
+                  <h2 className="text-2xl md:text-3xl font-display font-black text-slate-900 tracking-tight leading-snug group-hover:text-indigo-600 transition-colors"><a href={`/blog/${featured.slug}`} onClick={(e) => { e.preventDefault(); e.stopPropagation(); onNavigate(`/blog/${featured.slug}`); }}>{featured.title}</a></h2>
                   <p className="text-slate-500 font-medium leading-relaxed">
                     {featured.excerpt}
                   </p>
@@ -119,9 +117,7 @@ export const BlogIndex: React.FC<BlogIndexProps> = ({ onOpenModal, onNavigate })
                     <div className="flex items-center gap-1.5 text-[10px] font-black text-indigo-500 uppercase tracking-widest">
                       <Tag size={10} /> {post.category}
                     </div>
-                    <h2 className="text-base font-display font-black text-slate-900 leading-snug group-hover:text-indigo-600 transition-colors">
-                      {post.title}
-                    </h2>
+                    <h2 className="text-base font-display font-black text-slate-900 leading-snug group-hover:text-indigo-600 transition-colors"><a href={`/blog/${post.slug}`} onClick={(e) => { e.preventDefault(); e.stopPropagation(); onNavigate(`/blog/${post.slug}`); }}>{post.title}</a></h2>
                     <p className="text-slate-500 text-sm font-medium leading-relaxed line-clamp-3">
                       {post.excerpt}
                     </p>

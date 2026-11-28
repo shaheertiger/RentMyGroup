@@ -2,7 +2,8 @@ import React, { useEffect } from 'react';
 import { ArrowRight, Clock, ChevronRight, BookOpen, Tag } from 'lucide-react';
 import { Button } from './Button.tsx';
 import { Role } from '../types.ts';
-import { getBlogPost, getRelatedPosts, BlogSectionType } from '../blog/posts.ts';
+import { getBlogPost, getRelatedPosts, blogPosts, BlogSectionType } from '../blog/posts.ts';
+import { ANCHORS, MONETIZE_PATH, ADVERTISE_PATH } from '../pseo/types.ts';
 
 // ─── Section renderer ─────────────────────────────────────────────────────────
 
@@ -133,6 +134,17 @@ interface BlogPostProps {
   onNavigate: (path: string) => void;
 }
 
+/** 8-12 related links: the matching money pages (query anchors) plus the next 6 posts in a cycle. */
+function blogRelated(slug: string): { label: string; path: string }[] {
+  const wa = slug.includes('whatsapp');
+  const core = wa
+    ? [{ label: ANCHORS.monetizeWhatsapp, path: MONETIZE_PATH.whatsapp }, { label: ANCHORS.waAdvertising('local and niche'), path: ADVERTISE_PATH.whatsapp }, { label: ANCHORS.calculator, path: `${MONETIZE_PATH.whatsapp}#calculator` }, { label: ANCHORS.waDescriptions, path: '/templates/whatsapp-group-description' }]
+    : [{ label: ANCHORS.monetizeFacebook, path: MONETIZE_PATH.facebook }, { label: ANCHORS.fbAdvertising('local and niche'), path: ADVERTISE_PATH.facebook }, { label: ANCHORS.calculator, path: `${MONETIZE_PATH.facebook}#calculator` }, { label: ANCHORS.fbGuide, path: '/how-to-make-money-from-facebook-groups-2026' }];
+  const i = blogPosts.findIndex((p) => p.slug === slug);
+  const others = Array.from({ length: Math.min(6, blogPosts.length - 1) }, (_, k) => blogPosts[(i + 1 + k) % blogPosts.length]);
+  return [...core, ...others.map((p) => ({ label: p.title, path: `/blog/${p.slug}` })), { label: 'Rent My Group blog: guides for group owners', path: '/blog' }];
+}
+
 export const BlogPost: React.FC<BlogPostProps> = ({ slug, onOpenModal, onNavigate }) => {
   const post = getBlogPost(slug);
   const related = getRelatedPosts(slug, 3);
@@ -178,9 +190,9 @@ export const BlogPost: React.FC<BlogPostProps> = ({ slug, onOpenModal, onNavigat
         <div className="max-w-5xl mx-auto px-6">
           {/* Breadcrumb */}
           <nav className="flex items-center gap-2 text-xs font-bold text-slate-400 mb-8" aria-label="Breadcrumb">
-            <button onClick={() => onNavigate('/')} className="hover:text-indigo-600 transition-colors">Home</button>
+            <a href="/" onClick={(e) => { e.preventDefault(); onNavigate('/'); }} className="hover:text-indigo-600 transition-colors">Home</a>
             <ChevronRight size={12} />
-            <button onClick={() => onNavigate('/blog')} className="hover:text-indigo-600 transition-colors">Blog</button>
+            <a href="/blog" onClick={(e) => { e.preventDefault(); onNavigate('/blog'); }} className="hover:text-indigo-600 transition-colors">Blog</a>
             <ChevronRight size={12} />
             <span className="text-slate-600 truncate max-w-[200px]">{post.title}</span>
           </nav>
@@ -224,6 +236,16 @@ export const BlogPost: React.FC<BlogPostProps> = ({ slug, onOpenModal, onNavigat
                   </div>
                 );
               })}
+              <section aria-labelledby="related-heading" className="mt-14">
+                <h2 id="related-heading" className="text-2xl md:text-3xl font-display font-black text-slate-900 tracking-tight mb-5">Related</h2>
+                <ul className="grid sm:grid-cols-2 gap-3">
+                  {blogRelated(post.slug).map((l) => (
+                    <li key={l.path}>
+                      <a href={l.path} onClick={(e) => { e.preventDefault(); onNavigate(l.path.split('#')[0]); }} className="block h-full rounded-xl border border-slate-200 bg-white px-4 py-3 text-sm font-bold text-slate-800 hover:border-indigo-300 hover:text-indigo-700">{l.label}</a>
+                    </li>
+                  ))}
+                </ul>
+              </section>
             </article>
 
             {/* Sidebar */}
@@ -262,7 +284,7 @@ export const BlogPost: React.FC<BlogPostProps> = ({ slug, onOpenModal, onNavigat
                     <div className="flex items-center gap-2 text-[10px] font-black text-indigo-500 uppercase tracking-widest">
                       <Tag size={10} /> {p.category}
                     </div>
-                    <h3 className="text-base font-display font-black text-slate-900 leading-snug">{p.title}</h3>
+                    <h3 className="text-base font-display font-black text-slate-900 leading-snug"><a href={`/blog/${p.slug}`} onClick={(e) => { e.preventDefault(); e.stopPropagation(); onNavigate(`/blog/${p.slug}`); }}>{p.title}</a></h3>
                     <p className="text-slate-500 text-sm font-medium leading-relaxed line-clamp-2">{p.excerpt}</p>
                   </div>
                   <div className="flex items-center justify-between">

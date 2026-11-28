@@ -3,8 +3,11 @@
 // That avoids replacing the prerendered HTML with a loading spinner.
 import type { ComponentType } from 'react';
 
+// Kept in sync with MONEY_PATHS in pseo/types.ts (inlined so this module stays tiny).
+const MONEY = new Set(['/', '/monetize-facebook-group', '/monetize-whatsapp-group', '/facebook-group-advertising', '/whatsapp-group-advertising', '/group-advertising-marketplace', '/advertise-in-online-communities', '/how-to-make-money-from-facebook-groups-2026']);
+
 export const isPseoPath = (p: string) =>
-  p === '/templates' || p.startsWith('/templates/') || p === '/guides' || p.startsWith('/guides/') ||
+  MONEY.has(p) || p === '/templates' || p.startsWith('/templates/') || p === '/guides' || p.startsWith('/guides/') ||
   p === '/how-to' || p.startsWith('/how-to/');
 
 export const loadPseoPage = () => import('../components/pseo/PseoPage.tsx');
