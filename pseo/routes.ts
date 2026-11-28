@@ -148,12 +148,23 @@ function withTemplateBasics(page: PseoPageData): PseoPageData {
   return { ...page, answer, lead, top, blocks, updated: REBUILD_UPDATED };
 }
 
+/** Number of copy-paste templates on a page (lead + top cards + copy blocks). */
+export const templateCount = (page: PseoPageData) =>
+  (page.lead ? 1 : 0) + (page.top?.length ?? 0) + page.blocks.filter((b) => b.type === 'copy').length;
+
+/** `{N}` in a title or H1 becomes the real template count, so every number in a title is true. */
+function withCounts(page: PseoPageData): PseoPageData {
+  if (!page.metaTitle.includes('{N}') && !page.h1.includes('{N}') && !page.metaDescription.includes('{N}')) return page;
+  const n = String(templateCount(page));
+  return { ...page, metaTitle: page.metaTitle.replace('{N}', n), h1: page.h1.replace('{N}', n), metaDescription: page.metaDescription.replace('{N}', n) };
+}
+
 export function getPseoPage(path: string): PseoPageData | null {
   const page = staticPages.get(path) ?? getTemplatePage(path) ?? getHowToPage(path);
   if (!page) return null;
   // Only pages whose main content changed in this release carry its date (templates and money
   // pages set it themselves). A new related block or one contextual link does not move lastmod.
-  return withRelated(withTemplateBasics(withHowToLink(page)));
+  return withRelated(withCounts(withTemplateBasics(withHowToLink(page))));
 }
 
 /** Money pages first, then everything else. */

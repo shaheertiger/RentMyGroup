@@ -247,7 +247,20 @@ const Block: React.FC<{ block: PseoBlock; onOpenModal: (r: Role) => void; onNavi
           ))}
         </div>
       );
-    case 'links': return <LinkGrid heading={b.heading} links={b.links} onNavigate={onNavigate} />;
+    case 'links':
+      if (b.compact) return (
+        <div className="my-6" data-audience-grid>
+          {b.heading && <h3 className="text-sm font-black uppercase tracking-widest text-slate-600 mb-3">{b.heading}</h3>}
+          <ul className="flex flex-wrap gap-2">
+            {b.links.map((l) => (
+              <li key={l.path}>
+                <Link to={l.path} onNavigate={onNavigate} className="inline-flex items-center min-h-[40px] rounded-full border border-slate-200 bg-white px-3.5 py-1.5 text-sm font-bold text-slate-700 hover:border-indigo-300 hover:text-indigo-700">{l.label}</Link>
+              </li>
+            ))}
+          </ul>
+        </div>
+      );
+      return <LinkGrid heading={b.heading} links={b.links} onNavigate={onNavigate} />;
     case 'cta':
       return (
         <div className="my-12 bg-indigo-600 rounded-[2rem] p-8 md:p-10 text-white">
