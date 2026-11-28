@@ -97,6 +97,7 @@ const introduction: PseoPageData = {
     { q: 'How does an admin introduce a new WhatsApp group?', a: "Send a first message that says who created the group, what it is for, what members can share, and what to avoid. Then ask members to introduce themselves with one easy question. Put the same purpose and rules in the group description." },
     { q: 'How do teachers introduce themselves in a parents WhatsApp group?', a: 'State your name, class, and subject, explain what the group will be used for (homework, notices, updates), and set expectations: message the teacher privately about individual children, avoid forwards, and note when you will reply.' },
     { q: 'Can I promote my business in a WhatsApp group introduction?', a: 'Only if the group rules allow it or the admin agrees. Mention what your business does in one line and offer help, but do not post prices or repeated promotions.' },
+    { q: 'How do I announce something in a WhatsApp group?', a: 'Start with a bold one-line headline (*like this*), give the date, time and place on separate lines, ask people to react 👍 so you know they have seen it, then pin the message. For groups where only admins should post, set Send messages to Only admins in the group settings.' },
   ],
   related: [
     { label: 'WhatsApp group welcome messages', path: hubPath('whatsapp', 'welcome-message') },

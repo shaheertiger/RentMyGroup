@@ -64,3 +64,11 @@ Baselines are Search Console, Nov 1–28. "n/a" means the page was not broken ou
 | 2026-11-28 | /templates/whatsapp-group-welcome-message | New first line (the 3-part formula); H2 "Short WhatsApp Group Welcome Messages by Group Type" (6 templates); H2 "First Message to Start a WhatsApp Group" (3 templates); 3 FAQs | AI Overview groups short welcomes by group type; the snippets that win state the formula first; People Also Ask: "How to start a WhatsApp group message?", "What's the first message…?", "How do I write a welcome message to a group?" |
 | 2026-11-28 | /templates/whatsapp-group-welcome-message/church | H2 "Church Welcome Speech for Sunday Service (Short Examples)" (4 templates) | The top results are spoken Sunday-service welcome speeches |
 | 2026-11-28 | /templates/whatsapp-group-welcome-message/islamic | H2 "Islamic Welcome Greeting for a Gathering or Event" (3 templates) | A result leads with "I warmly welcome all of you with the Islamic greeting" |
+
+### 2026-11-28: SERP check (16 queries, US + India) → "People also ask" answers added
+
+Where we stood on 28 Nov: "group description" #2 US (the old title, with "(2026)"); "whatsapp study group rules" #5 India; "how to get a discord server link" #8 US; "admin whatsapp group introduction message" #9 India; cited in the AI Overview for introduction, admin introduction and family description (US).
+
+Added (no title changes): People also ask answers as FAQs on the description parent (3), family description (1), rules parent (1), introduction (1) and Discord link (3). Also new: a "WhatsApp Group Admin Rules" H2 on the rules parent ("admin rules and regulations" was a related search in both countries), and crazy-friends and student-study short descriptions on the description parent. The page template that came out of this is in `docs/page-template.md`.
+
+**Watch:** "group description" ranked #2 in the US with the old title "Group Description: What It Is + 30 Examples to Copy (2026)". Step 2 changed it to "Group Description Examples: 33 Ideas for WhatsApp, Facebook and Telegram" and dropped the year. If it falls below #4 within 14 days, put "What It Is" back in the title.
