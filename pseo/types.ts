@@ -124,7 +124,7 @@ export const ANCHORS = {
   waAdvertising: (niche = 'niche') => `WhatsApp group advertising: reach ${niche} groups`,
   marketplace: 'Group advertising marketplace: buy ad space in groups',
   communities: 'Advertise in online communities',
-  fbGuide: 'How to make money from Facebook groups in 2026 (full guide)',
+  fbGuide: 'How to make money from Facebook groups (full guide)',
   waDescriptions: 'WhatsApp group description: 200+ to copy',
   calculator: 'Group earnings calculator',
 } as const;

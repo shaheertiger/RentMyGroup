@@ -10,11 +10,9 @@ import { WAVE4_OVERRIDES } from './overrides-wave4.ts';
 import { STEP2_OVERRIDES } from './overrides-step2.ts';
 
 export interface PageOverride {
-  /** `{N}` in h1 or metaTitle is replaced with the real number of copy-paste templates on the page; such titles are used exactly (no year added). */
+  /** `{N}` in h1 or metaTitle is replaced with the real number of copy-paste templates on the page. Titles and headings never carry a year. */
   h1?: string;
   metaTitle?: string;
-  /** Use metaTitle exactly as written (no year added). */
-  exactTitle?: boolean;
   /** One-line answer under the H1 (replaces the generated one). */
   answer?: string;
   /** Replace the generated top-of-page templates. */

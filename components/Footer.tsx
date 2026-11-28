@@ -30,7 +30,7 @@ export const Footer: React.FC<FooterProps> = ({ onOpenModal, onNavigate }) => {
                        <Sparkles size={12} /> Featured Strategy
                     </div>
                     <h3 className="text-2xl md:text-4xl font-display font-black text-slate-900 tracking-tight leading-tight">
-                       How to Make Money From Facebook Groups in 2026 <span className="text-indigo-600">(Without Killing Trust)</span>
+                       How to Make Money From Facebook Groups <span className="text-indigo-600">(Without Killing Trust)</span>
                     </h3>
                  </div>
                  <div className="shrink-0">

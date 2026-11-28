@@ -15,7 +15,7 @@ const promoteFacebookGroup: PseoPageData = {
   family: 'guides',
   eyebrow: 'Guide for Group Owners',
   h1: 'How to Promote a Facebook Group: 20+ Ways That Still Work',
-  metaTitle: 'How to Promote a Facebook Group: 20+ Free and Paid Ways (2026)',
+  metaTitle: 'How to Promote a Facebook Group: 20+ Free and Paid Ways',
   metaDescription: 'How to promote your Facebook group and get real members: optimize for search, link it from your page, cross-promote, run Facebook ads, and use partnerships.',
   intro: 'Growing a Facebook group is mostly about being findable and giving people a reason to join. Here are the promotion methods that work, from free to paid.',
   breadcrumbs: crumbs('How to promote a Facebook group', '/guides/how-to-promote-a-facebook-group'),
