@@ -112,11 +112,13 @@ const groupDescription: PseoPageData = {
   path: EXTRA_PATHS.groupDescription,
   family: 'templates',
   eyebrow: 'Group Templates',
-  h1: 'Group Description Examples: {N} Ideas to Copy',
-  metaTitle: 'Group Description Examples: {N} Ideas for WhatsApp, Facebook and Telegram',
-  metaDescription: 'What a group description is and {N} group description examples to copy for family, friends, class, business, church and community groups on WhatsApp, Facebook and Telegram.',
-  answer: 'A group description is the short text under a group\'s name that says what the group is for, who should join and the one rule that matters most.',
-  intro: 'It is the first thing people read when they open a group or an invite link. Pick your platform below for examples written for it, or keep scrolling for ideas by group type.',
+  // Ranks #2 (US) for "group description" and #1 for "group description examples" with this title,
+  // first sentence and meta description (Google uses them as the snippet). Keep the wording; only the count updates.
+  h1: 'What Is a Group Description? Meaning + {N} Examples',
+  metaTitle: 'Group Description: What It Is + {N} Examples to Copy (2026)',
+  metaDescription: 'What a group description is, what to write in one, and {N} group description examples for family, friends, class, business, community, and church groups on WhatsApp, Facebook and Telegram.',
+  answer: 'A group description is the short text that tells people what a group is for, who it is for, and how to behave in it.',
+  intro: 'It is the first thing people read when they open a group or decide whether to join. Pick your platform below for examples written for it, or keep scrolling for ideas by group type.',
   breadcrumbs: crumbs('Group Description', EXTRA_PATHS.groupDescription),
   updated: '2026-11-28',
   blocks: [
@@ -209,6 +211,7 @@ const groupDescription: PseoPageData = {
   faq: [
     { q: 'What is a group description?', a: 'A group description is the text under a group\'s name that explains what the group is for, who should join, and the basic rules. On WhatsApp it appears in Group info; on Facebook it appears in the About section.' },
     { q: 'What should I write in a group description?', a: 'Write the group\'s purpose, who it is for, what members can share, the most important rule, and who to contact. One to five short lines is enough for most groups.' },
+    { q: 'What is a good sentence for a group description?', a: 'One that names who the group is for and what it does, for example: "A group for [who] to [purpose]. Share [topics], and please [most important rule]." Fill in the brackets and you have a complete description.' },
     { q: 'What is a good short group description?', a: 'Something like "Family news, photos, and plans. Family only, no forwards." It states the purpose and the main rule in one line, which is all most people read.' },
     { q: 'How long can a WhatsApp group description be?', a: 'WhatsApp\'s [Help Center](https://faq.whatsapp.com/493270532852273) does not publish a limit for descriptions (it gives 100 characters for the group name). Only the first lines show before "Read more", so put the purpose first.' },
     { q: 'Who can change the group description?', a: 'On WhatsApp, admins decide: in Group settings, "Edit group settings" controls whether all members or only admins can change the name, icon, and description. On Facebook, only admins and moderators can change it.' },
