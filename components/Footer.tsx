@@ -1,6 +1,6 @@
 
 import React from 'react';
-import { Users, Facebook, Twitter, Instagram, Linkedin, ArrowRight, MousePointerClick, MapPin, Tag, Sparkles } from 'lucide-react';
+import { Users, Facebook, Twitter, Instagram, Linkedin, ArrowRight, MousePointerClick, Sparkles } from 'lucide-react';
 import { Role } from '../types';
 
 interface FooterProps {
@@ -69,7 +69,7 @@ export const Footer: React.FC<FooterProps> = ({ onOpenModal, onNavigate }) => {
                   <ArrowRight size={18} className="text-indigo-600 group-hover:translate-x-1 transition-transform" />
                 </button>
               </div>
-              <p className="text-[10px] text-slate-400 font-medium">Join 2,400+ members receiving weekly community growth tips.</p>
+              <p className="text-[10px] text-slate-400 font-medium">Guides and templates for people who run groups.</p>
             </div>
           </div>
 
@@ -77,10 +77,10 @@ export const Footer: React.FC<FooterProps> = ({ onOpenModal, onNavigate }) => {
             <h4 className="text-xs font-black uppercase tracking-widest text-slate-900 mb-6">Explore</h4>
             <ul className="space-y-4">
               <li>
-                <button onClick={() => onNavigate('/blog')} className="text-sm font-semibold text-slate-500 hover:text-indigo-600 transition-colors flex items-center gap-2 group text-left">
+                <a href="/blog" onClick={(e) => { e.preventDefault(); onNavigate('/blog'); }} className="text-sm font-semibold text-slate-500 hover:text-indigo-600 transition-colors flex items-center gap-2 group text-left">
                   <MousePointerClick size={14} className="shrink-0 opacity-0 -translate-x-2 group-hover:opacity-100 group-hover:translate-x-0 transition-all" />
                   Blog
-                </button>
+                </a>
               </li>
               {[['/templates', 'Group Templates'], ['/how-to', 'How-To Guides'], ['/guides', 'Guides']].map(([href, label]) => (
                 <li key={href}>
@@ -103,69 +103,59 @@ export const Footer: React.FC<FooterProps> = ({ onOpenModal, onNavigate }) => {
                 </button>
               </li>
               <li>
-                <button onClick={() => onNavigate(GUIDE_PATH)} className="text-sm font-bold text-slate-500 hover:text-indigo-600 transition-colors flex items-center gap-2 group text-left">
+                <a href={GUIDE_PATH} onClick={(e) => { e.preventDefault(); onNavigate(GUIDE_PATH); }} className="text-sm font-bold text-slate-500 hover:text-indigo-600 transition-colors flex items-center gap-2 group text-left">
                   <MousePointerClick size={14} className="shrink-0 opacity-0 -translate-x-2 group-hover:opacity-100 group-hover:translate-x-0 transition-all" />
                   Monetization Guide
-                </button>
+                </a>
               </li>
               <li>
-                <button onClick={() => onNavigate('/facebook-group-advertising')} className="text-sm font-semibold text-slate-500 hover:text-indigo-600 transition-colors flex items-center gap-2 group text-left">
+                <a href="/facebook-group-advertising" onClick={(e) => { e.preventDefault(); onNavigate('/facebook-group-advertising'); }} className="text-sm font-semibold text-slate-500 hover:text-indigo-600 transition-colors flex items-center gap-2 group text-left">
                   <MousePointerClick size={14} className="shrink-0 opacity-0 -translate-x-2 group-hover:opacity-100 group-hover:translate-x-0 transition-all" />
                   Facebook Group Ads
-                </button>
+                </a>
               </li>
               <li>
-                <button onClick={() => onNavigate('/whatsapp-group-advertising')} className="text-sm font-semibold text-slate-500 hover:text-indigo-600 transition-colors flex items-center gap-2 group text-left">
+                <a href="/whatsapp-group-advertising" onClick={(e) => { e.preventDefault(); onNavigate('/whatsapp-group-advertising'); }} className="text-sm font-semibold text-slate-500 hover:text-indigo-600 transition-colors flex items-center gap-2 group text-left">
                   <MousePointerClick size={14} className="shrink-0 opacity-0 -translate-x-2 group-hover:opacity-100 group-hover:translate-x-0 transition-all" />
                   WhatsApp Group Ads
-                </button>
+                </a>
               </li>
               <li>
-                <button onClick={() => onNavigate('/monetize-facebook-group')} className="text-sm font-semibold text-slate-500 hover:text-indigo-600 transition-colors flex items-center gap-2 group text-left">
+                <a href="/monetize-facebook-group" onClick={(e) => { e.preventDefault(); onNavigate('/monetize-facebook-group'); }} className="text-sm font-semibold text-slate-500 hover:text-indigo-600 transition-colors flex items-center gap-2 group text-left">
                   <MousePointerClick size={14} className="shrink-0 opacity-0 -translate-x-2 group-hover:opacity-100 group-hover:translate-x-0 transition-all" />
                   Monetize Facebook Group
-                </button>
+                </a>
               </li>
               <li>
-                <button onClick={() => onNavigate('/monetize-whatsapp-group')} className="text-sm font-semibold text-slate-500 hover:text-indigo-600 transition-colors flex items-center gap-2 group text-left">
+                <a href="/monetize-whatsapp-group" onClick={(e) => { e.preventDefault(); onNavigate('/monetize-whatsapp-group'); }} className="text-sm font-semibold text-slate-500 hover:text-indigo-600 transition-colors flex items-center gap-2 group text-left">
                   <MousePointerClick size={14} className="shrink-0 opacity-0 -translate-x-2 group-hover:opacity-100 group-hover:translate-x-0 transition-all" />
                   Monetize WhatsApp Group
-                </button>
+                </a>
               </li>
               <li>
-                <button onClick={() => onNavigate('/group-advertising-marketplace')} className="text-sm font-semibold text-slate-500 hover:text-indigo-600 transition-colors flex items-center gap-2 group text-left">
+                <a href="/group-advertising-marketplace" onClick={(e) => { e.preventDefault(); onNavigate('/group-advertising-marketplace'); }} className="text-sm font-semibold text-slate-500 hover:text-indigo-600 transition-colors flex items-center gap-2 group text-left">
                   <MousePointerClick size={14} className="shrink-0 opacity-0 -translate-x-2 group-hover:opacity-100 group-hover:translate-x-0 transition-all" />
                   Group Ad Marketplace
-                </button>
+                </a>
               </li>
               <li>
-                <button onClick={() => onNavigate('/advertise-in-online-communities')} className="text-sm font-semibold text-slate-500 hover:text-indigo-600 transition-colors flex items-center gap-2 group text-left">
+                <a href="/advertise-in-online-communities" onClick={(e) => { e.preventDefault(); onNavigate('/advertise-in-online-communities'); }} className="text-sm font-semibold text-slate-500 hover:text-indigo-600 transition-colors flex items-center gap-2 group text-left">
                   <MousePointerClick size={14} className="shrink-0 opacity-0 -translate-x-2 group-hover:opacity-100 group-hover:translate-x-0 transition-all" />
                   Advertise in Communities
-                </button>
+                </a>
               </li>
             </ul>
           </div>
 
           <div className="lg:col-span-3">
-            <h4 className="text-xs font-black uppercase tracking-widest text-slate-900 mb-6">Top Communities</h4>
+            <h4 className="text-xs font-black uppercase tracking-widest text-slate-900 mb-6">Free templates</h4>
             <ul className="space-y-3">
-              <li className="flex items-center gap-2 text-sm text-slate-500 font-medium group cursor-default">
-                <Tag size={12} className="text-indigo-400" /> 
-                <span className="group-hover:text-indigo-600 transition-colors">Real Estate & Housing</span>
-              </li>
-              <li className="flex items-center gap-2 text-sm text-slate-500 font-medium group cursor-default">
-                <Tag size={12} className="text-indigo-400" /> 
-                <span className="group-hover:text-indigo-600 transition-colors">Mom & Parent Groups</span>
-              </li>
-              <li className="flex items-center gap-2 text-sm text-slate-500 font-medium group cursor-default">
-                <Tag size={12} className="text-indigo-400" /> 
-                <span className="group-hover:text-indigo-600 transition-colors">Crypto & Web3 Hubs</span>
-              </li>
-              <li className="flex items-center gap-2 text-sm text-slate-500 font-medium group cursor-default">
-                <MapPin size={12} className="text-indigo-400" /> 
-                <span className="group-hover:text-indigo-600 transition-colors">Local Toronto/NYC/LA</span>
-              </li>
+              <li><a href="/templates/whatsapp-group-description" onClick={(e) => { e.preventDefault(); onNavigate('/templates/whatsapp-group-description'); }} className="text-sm font-semibold text-slate-500 hover:text-indigo-600 transition-colors">WhatsApp group descriptions</a></li>
+              <li><a href="/templates/whatsapp-group-welcome-message" onClick={(e) => { e.preventDefault(); onNavigate('/templates/whatsapp-group-welcome-message'); }} className="text-sm font-semibold text-slate-500 hover:text-indigo-600 transition-colors">WhatsApp welcome messages</a></li>
+              <li><a href="/templates/whatsapp-group-rules" onClick={(e) => { e.preventDefault(); onNavigate('/templates/whatsapp-group-rules'); }} className="text-sm font-semibold text-slate-500 hover:text-indigo-600 transition-colors">WhatsApp group rules</a></li>
+              <li><a href="/templates/facebook-group-description" onClick={(e) => { e.preventDefault(); onNavigate('/templates/facebook-group-description'); }} className="text-sm font-semibold text-slate-500 hover:text-indigo-600 transition-colors">Facebook group descriptions</a></li>
+              <li><a href="/templates" onClick={(e) => { e.preventDefault(); onNavigate('/templates'); }} className="text-sm font-semibold text-slate-500 hover:text-indigo-600 transition-colors">All group templates</a></li>
+              <li><a href="/how-to" onClick={(e) => { e.preventDefault(); onNavigate('/how-to'); }} className="text-sm font-semibold text-slate-500 hover:text-indigo-600 transition-colors">Group how-to guides</a></li>
             </ul>
           </div>
 

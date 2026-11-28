@@ -3,7 +3,7 @@
 //   /templates/{platform}-group-{type}           -> hub (head keyword)
 //   /templates/{platform}-group-{type}/{niche}   -> niche page
 import { niches, getNiche, NICHE_CATEGORIES, Niche } from './niches.ts';
-import { PseoBlock, PseoFaq, PseoLink, PseoPageData, PSEO_UPDATED } from './types.ts';
+import { ANCHORS, MONETIZE_PATH, PseoBlock, PseoFaq, PseoLink, PseoPageData, REBUILD_UPDATED } from './types.ts';
 import { PAGE_OVERRIDES } from './overrides.ts';
 
 export type Platform = 'facebook' | 'whatsapp';
@@ -110,9 +110,9 @@ function rulesTemplates(n: Niche, p: Platform): { label: string; text: string; n
   if (p === 'facebook') {
     return [
       {
-        label: 'Full rule set (10 rules, ready for the Rules section)',
+        label: 'Full rule set (ready for the Rules section)',
         text: full.map(([t, d], i) => `${i + 1}. ${t}\n${d}`).join('\n\n'),
-        note: 'Facebook groups have a dedicated Rules section that takes a title and a description per rule. Paste each rule in separately.',
+        note: 'Facebook groups have a Rules section that takes a title and a description per rule. Paste each rule in separately.',
       },
       {
         label: 'Short version (5 rules)',
@@ -184,10 +184,34 @@ function welcomeTemplates(n: Niche, p: Platform): { label: string; text: string;
   ];
 }
 
+// A light-hearted version for each type, so every page covers short, funny, formal and with-rules styles.
+function funnyTemplate(t: TemplateType, n: Niche, p: Platform): { label: string; text: string; note?: string } {
+  const where = p === 'whatsapp' ? 'chat' : 'group';
+  if (t === 'description') {
+    return {
+      label: 'Funny',
+      text: `${n.emoji} Welcome to the unofficial headquarters of ${n.members}.\nWe ${n.purpose}. We do not do spam, chain forwards, or arguments about things nobody asked about.\nRule of thumb: if you wouldn't say it at a family dinner, don't post it in the ${where}. 😄`,
+    };
+  }
+  if (t === 'rules') {
+    return {
+      label: 'Funny but firm',
+      text: `${n.emoji} The rules (short version, because we know you skip long ones):\n1. Be nice. Someone's mum is probably reading.\n2. ${n.rules[0][0]}. Seriously.\n3. No spam. Your cousin's crypto deal counts as spam.\n4. ${p === 'whatsapp' ? 'No "good morning" flower images before 7am.' : 'Search before you ask. The answer is probably already here.'}\n5. Break the rules and the admins will remove you, politely but quickly.`,
+    };
+  }
+  return {
+    label: 'Funny',
+    text: `${n.emoji} A wild new member appeared! Welcome, [Name]!\nYou are now officially one of the ${n.members} who ${n.purpose}. First quest: ${n.welcomeAsk}. Bonus points for reading the rules. 😄`,
+  };
+}
+
+const withFunny = (t: TemplateType, gen: typeof descriptionTemplates): typeof descriptionTemplates =>
+  (n, p) => { const xs = gen(n, p); return [...xs.slice(0, 2), funnyTemplate(t, n, p), ...xs.slice(2)]; };
+
 const generators: Record<TemplateType, typeof descriptionTemplates> = {
-  description: descriptionTemplates,
-  rules: rulesTemplates,
-  'welcome-message': welcomeTemplates,
+  description: withFunny('description', descriptionTemplates),
+  rules: withFunny('rules', rulesTemplates),
+  'welcome-message': withFunny('welcome-message', welcomeTemplates),
 };
 
 // ─── Platform × type guidance shared by the hub and niche pages ─────────────
@@ -241,62 +265,156 @@ const TIPS: Record<Platform, Record<TemplateType, string[]>> = {
   },
 };
 
+// One-line version, used in FAQs.
 const HOW_TO_EDIT: Record<Platform, Record<TemplateType, string>> = {
   facebook: {
-    description: 'Open your group, go to the group settings (on desktop: Admin tools, then Settings), choose "Name and description", paste your text, and save.',
-    rules: 'Open your group, go to Admin tools, choose "Group rules", then add each rule with a title and details. You can add up to 10 rules.',
-    'welcome-message': 'Write a new post in your group with your welcome text and tag recent members, or pin it as an announcement so new members see it first.',
+    description: 'Open your group, tap Manage group (or Admin tools on a computer), choose Group settings, then "Name and description", paste your text and save.',
+    rules: 'Open your group, tap Manage group (or Admin tools on a computer), choose Group rules, then add each rule with a title and a short explanation.',
+    'welcome-message': 'Create a welcome post from the prompt Facebook shows admins when new members have joined in the past 7 days, or write a post and tag recent members.',
   },
   whatsapp: {
-    description: 'Open the group chat, tap the group name at the top, tap the description (or "Add group description"), paste your text, and save. If admins restricted group info edits, only admins can change it.',
-    rules: 'Send the rules as a message, then long-press it and choose Pin. Paste the short version into the group description as well.',
+    description: 'Open the group, tap the group name at the top, tap the description (or "Add group description"), paste your text and save. If only admins can edit group settings, ask an admin.',
+    rules: 'Send the rules as a message, then touch and hold it and choose Pin. Paste the short version into the group description as well.',
     'welcome-message': 'Send the welcome message in the group when someone joins. In WhatsApp Business, save it as a quick reply so you can insert it with a shortcut.',
+  },
+};
+
+// Numbered steps for Android and iPhone (checked against the platforms' help pages, Nov 2026).
+const STEPS: Record<Platform, Record<TemplateType, { android: string[]; iphone: string[] }>> = {
+  whatsapp: {
+    description: {
+      android: ['Open WhatsApp and the group chat.', 'Tap the group name at the top.', 'Tap the description, or "Add group description".', 'Paste your text and tap OK.'],
+      iphone: ['Open WhatsApp and the group chat.', 'Tap the group name at the top.', 'Tap the description (or the ⋯ icon, then Edit description).', 'Paste your text and tap Save.'],
+    },
+    rules: {
+      android: ['Paste the rules into the group chat and send them.', 'Touch and hold the message.', 'Tap ⋮ (More options), then Pin.', 'Choose how long to pin it (24 hours, 7 days or always) and tap Pin.'],
+      iphone: ['Paste the rules into the group chat and send them.', 'Touch and hold the message.', 'Tap Pin.', 'Choose how long to pin it (24 hours, 7 days or always).'],
+    },
+    'welcome-message': {
+      android: ['Open the group when someone joins.', 'Paste the welcome message and replace [Name].', 'Send it.', 'WhatsApp Business: save it under ⋮ > Business tools > Quick replies to insert it with a shortcut.'],
+      iphone: ['Open the group when someone joins.', 'Paste the welcome message and replace [Name].', 'Send it.', 'WhatsApp Business: save it under Settings > Business tools > Quick replies to insert it with a shortcut.'],
+    },
+  },
+  facebook: {
+    description: {
+      android: ['Open the Facebook app, tap Menu, then Groups and your group.', 'Tap Manage group (shield icon).', 'Tap Group settings, then "Name and description".', 'Paste your description and tap Save.'],
+      iphone: ['Open the Facebook app, tap Menu (bottom right), then Groups and your group.', 'Tap Manage group.', 'Tap Group settings, then "Name and description".', 'Paste your description and tap Save.'],
+    },
+    rules: {
+      android: ['Open your group and tap Manage group.', 'Tap Group rules.', 'Tap Create rules or Add rule.', 'Paste the rule title and details, then tap Create. Repeat for each rule.'],
+      iphone: ['Open your group and tap Manage group.', 'Tap Group rules.', 'Tap Create rules or Add rule.', 'Paste the rule title and details, then tap Create. Repeat for each rule.'],
+    },
+    'welcome-message': {
+      android: ['Open your group after new members join.', 'Tap the "Welcome new members" prompt, or start a new post.', 'Paste the welcome message; Facebook tags the newest members (up to 100 on the app).', 'Tap Post.'],
+      iphone: ['Open your group after new members join.', 'Tap the "Welcome new members" prompt, or start a new post.', 'Paste the welcome message; Facebook tags the newest members (up to 100 on the app).', 'Tap Post.'],
+    },
+  },
+};
+
+// Platform limits, each stated only as far as the platform's own help page states it.
+const LIMITS: Record<Platform, Record<TemplateType, string>> = {
+  whatsapp: {
+    description: "WhatsApp's [Help Center](https://faq.whatsapp.com/493270532852273) does not publish a character limit for group descriptions, and only the first lines show before \"Read more\", so put the purpose first. The group name can be up to 100 characters and a group can have up to 1,024 members ([WhatsApp Help Center](https://faq.whatsapp.com/3242937609289432)).",
+    rules: "WhatsApp has no separate rules field, so groups pin a rules message. You can [pin up to four messages](https://faq.whatsapp.com/294619079641794) for 24 hours, 7 days or always, and admins decide whether members can pin. WhatsApp does not publish a message length limit for the app, but rules people actually read fit on one phone screen.",
+    'welcome-message': "WhatsApp does not publish a message length limit for the app. A welcome that fits on one phone screen gets read; long ones get skipped. Groups hold up to 1,024 members ([WhatsApp Help Center](https://faq.whatsapp.com/3242937609289432)), so in busy groups send one welcome a day for everyone who joined.",
+  },
+  facebook: {
+    description: "Facebook's [Help Center](https://www.facebook.com/help/android-app/312721188838183) does not publish a character limit for group descriptions. People decide in the first line or two, so lead with who the group is for. Only admins can edit the name and description.",
+    rules: "Facebook's [group help pages](https://www.facebook.com/help/1686671141596230) do not publish a character limit for rules. Each rule has a title and a short description; keep the title to a few words and the description to a sentence or two.",
+    'welcome-message': "Facebook does not publish a length limit for posts in its help pages. Its [welcome post feature](https://www.facebook.com/help/android-app/2063362980550205) appears when members have joined in the past 7 days and tags up to 100 of the newest members on the app (300 on a computer).",
   },
 };
 
 // The monetization posts with the best Search Console CTR, linked from every niche page.
 const SPONSOR_GUIDES: Record<Platform, PseoLink[]> = {
   facebook: [
-    { label: 'How to get sponsors for your Facebook group', path: '/blog/how-to-get-sponsors-for-facebook-group', desc: 'Where to find them and what to send' },
+    { label: 'How to get sponsors for your Facebook group', path: '/blog/how-to-get-sponsors-for-facebook-group' },
     { label: 'How to sell ad space in your Facebook group', path: '/blog/how-to-sell-ad-space-in-facebook-group' },
   ],
   whatsapp: [
-    { label: 'How to get sponsors for your WhatsApp group', path: '/blog/how-to-get-sponsors-for-whatsapp-group', desc: 'Pitch messages you can copy' },
+    { label: 'How to get sponsors for your WhatsApp group', path: '/blog/how-to-get-sponsors-for-whatsapp-group' },
     { label: 'How to price promotions in a WhatsApp group', path: '/blog/how-to-price-promotions-in-whatsapp-group' },
   ],
 };
 
+/** Niche versions with impressions (brief, Nov 23-27; wave 4 notes, 3 months to Nov 19). Listed first on family pages. */
+const RANKING_NICHES: Partial<Record<string, string[]>> = {
+  'whatsapp/description': ['family', 'jobs', 'teachers', 'church', 'small-business', 'tuition'],
+  'whatsapp/welcome-message': ['church', 'family', 'travel', 'bible-study', 'islamic', 'teachers', 'college-students', 'school-parents'],
+  'whatsapp/rules': ['family'],
+};
+
+const MONETIZE_ANCHOR: Record<Platform, string> = {
+  whatsapp: ANCHORS.monetizeWhatsapp.charAt(0).toLowerCase() + ANCHORS.monetizeWhatsapp.slice(1),
+  facebook: 'make money from your Facebook group: earn per post',
+};
+
 // ─── Page builders ───────────────────────────────────────────────────────────
 
-/** Apply a hand-written override (pseo/overrides.ts). Extra blocks go right after the templates. */
-function applyOverride(page: PseoPageData, key: string, templateCount: number): PseoPageData {
+const howToAdd = (p: Platform, t: TemplateType): PseoBlock[] => [
+  { type: 'h2', content: `How to add it to your ${PLATFORM_LABEL[p]} group` },
+  { type: 'h3', content: 'On Android' },
+  { type: 'ol', items: STEPS[p][t].android },
+  { type: 'h3', content: 'On iPhone' },
+  { type: 'ol', items: STEPS[p][t].iphone },
+  { type: 'p', content: `Menu labels change between app versions, so yours may say something slightly different. ${t === 'description' && p === 'whatsapp' ? 'If you cannot edit the description, an admin has limited group settings to admins only.' : ''}`.trim() },
+];
+
+const incomeBlocks = (p: Platform, nicheName?: string, sponsors?: string[]): PseoBlock[] => [
+  { type: 'h2', content: `Turn your ${PLATFORM_LABEL[p]} group into income` },
+  {
+    type: 'p',
+    content: `Once the group is active, businesses will pay to reach it. ${nicheName && sponsors ? `For a ${nicheName} group that usually means ${listJoin(sponsors)}. ` : ''}You can [${MONETIZE_ANCHOR[p]}](${MONETIZE_PATH[p]}): list the group for free, set your own price, and approve every sponsored post. For pitch messages you can copy, see [${lc(SPONSOR_GUIDES[p][0].label)}](${SPONSOR_GUIDES[p][0].path}).`,
+  },
+  { type: 'calculator-teaser', platform: p },
+];
+
+/** Apply a hand-written override (pseo/overrides.ts). Extra blocks go right after the examples. */
+function applyOverride(page: PseoPageData, key: string, examplesEnd: number): PseoPageData {
   const o = PAGE_OVERRIDES[key];
-  if (!o) return page;
-  const at = 1 + templateCount; // h2 + copy blocks
-  const blocks = o.extraBlocks ? [...page.blocks.slice(0, at), ...o.extraBlocks, ...page.blocks.slice(at)] : page.blocks;
+  const faqCap = (f: PseoFaq[]) => f.slice(0, 5);
+  if (!o) return { ...page, faq: faqCap(page.faq) };
+  const blocks = o.extraBlocks ? [...page.blocks.slice(0, examplesEnd), ...o.extraBlocks, ...page.blocks.slice(examplesEnd)] : page.blocks;
   return {
     ...page,
     h1: o.h1 ?? page.h1,
-    metaTitle: o.metaTitle ?? page.metaTitle,
+    metaTitle: o.metaTitle ? `${o.metaTitle}${/20\d\d/.test(o.metaTitle) ? '' : ' (2026)'}` : page.metaTitle,
     metaDescription: o.metaDescription ?? page.metaDescription,
     intro: o.intro ?? page.intro,
     blocks,
-    faq: [...page.faq, ...(o.extraFaq ?? [])],
+    // Override FAQs target queries the page already ranks for, so they go first.
+    faq: faqCap([...(o.extraFaq ?? []), ...page.faq]),
     related: [...(o.extraRelated ?? []), ...page.related],
-    updated: o.updated ?? page.updated,
+    updated: REBUILD_UPDATED,
   };
 }
 
-const nicheLinks = (p: Platform, t: TemplateType, exclude?: string): PseoBlock[] =>
-  NICHE_CATEGORIES.map((cat) => ({
-    type: 'links' as const,
-    heading: cat,
-    links: niches
-      .filter((n) => n.category === cat && n.slug !== exclude)
-      .map((n) => ({ label: `${n.emoji} ${n.name}`, path: nichePath(p, t, n.slug) })),
-  })).filter((b) => b.links.length > 0);
+const nicheLinks = (p: Platform, t: TemplateType, exclude?: string): PseoBlock[] => {
+  const ranked = RANKING_NICHES[`${p}/${t}`] ?? [];
+  const blocks: PseoBlock[] = [];
+  if (ranked.length) {
+    blocks.push({
+      type: 'links',
+      heading: 'Most searched',
+      links: ranked.map(getNiche).filter((n): n is Niche => !!n && n.slug !== exclude)
+        .map((n) => ({ label: `${n.emoji} ${n.name} ${PLATFORM_LABEL[p]} group ${typeNoun(t)}`, path: nichePath(p, t, n.slug) })),
+    });
+  }
+  for (const cat of NICHE_CATEGORIES) {
+    const links = niches
+      .filter((n) => n.category === cat && n.slug !== exclude && !ranked.includes(n.slug))
+      .map((n) => ({ label: `${n.emoji} ${n.name}`, path: nichePath(p, t, n.slug) }));
+    if (links.length) blocks.push({ type: 'links', heading: cat, links });
+  }
+  return blocks;
+};
 
 const typeNoun = (t: TemplateType) => (t === 'rules' ? 'rules' : TYPE_LABEL[t].toLowerCase());
+
+const examplesBlocks = (heading: string, templates: { label: string; text: string; note?: string }[]): PseoBlock[] => [
+  { type: 'h2', content: heading },
+  ...templates.map((x) => ({ type: 'copy' as const, label: x.label, text: x.text, note: x.note })),
+];
 
 function buildHub(p: Platform, t: TemplateType): PseoPageData {
   const P = PLATFORM_LABEL[p];
@@ -314,41 +432,43 @@ function buildHub(p: Platform, t: TemplateType): PseoPageData {
     sponsors: ['relevant brands', 'local businesses', 'online services'],
   };
   const templates = generators[t](generic, p);
+  const [best, ...rest] = templates;
+  const total = templates.length;
   const h1 = `${P} Group ${t === 'rules' ? 'Rules' : TYPE_LABEL_PLURAL[t]}: Templates and Examples`;
+  const head: PseoBlock[] = [
+    { type: 'h2', content: `${P} group ${typeNoun(t)} character limit` },
+    { type: 'p', content: LIMITS[p][t] },
+    ...examplesBlocks(`${rest.length} more ${P} group ${typeNoun(t)} examples`, rest),
+  ];
   const blocks: PseoBlock[] = [
-    { type: 'h2', content: `${templates.length} ${P} group ${typeNoun(t)} templates you can copy` },
-    ...templates.map((x) => ({ type: 'copy' as const, label: x.label, text: x.text, note: x.note })),
+    ...head,
     { type: 'h2', content: `How to write a good ${P} group ${typeNoun(t)}` },
     { type: 'ol', items: TIPS[p][t] },
-    { type: 'h2', content: `How to add it to your ${P} group` },
-    { type: 'p', content: HOW_TO_EDIT[p][t] },
+    ...howToAdd(p, t),
     { type: 'h2', content: `${P} group ${typeNoun(t)} templates by niche`, id: 'by-niche' },
-    { type: 'p', content: `Pick your group's niche to get ${typeNoun(t)} written for it, with topics and rules that fit the members you actually have.` },
+    { type: 'p', content: `Pick your group's niche for a version written for it. The most searched niches are listed first.` },
     ...nicheLinks(p, t),
-    {
-      type: 'cta', role: 'admin',
-      headline: `Turn your ${P} group into income`,
-      body: `Once your group is set up and active, advertisers will pay to reach it. List your group on Rent My Group for free, set your own rates, and approve every sponsored post.`,
-      buttonText: 'List My Group Free',
-    },
+    ...incomeBlocks(p),
   ];
   const faq: PseoFaq[] = [
     { q: `Can I copy these ${P} group ${typeNoun(t)} templates?`, a: 'Yes. Every template on this page is free to copy and edit. Replace the text in [brackets] with your own details.' },
     { q: `How do I change my ${P} group ${typeNoun(t)}?`, a: HOW_TO_EDIT[p][t] },
     t === 'description'
-      ? { q: `How long should a ${P} group description be?`, a: p === 'whatsapp' ? 'Put the essentials in the first two lines, because WhatsApp hides the rest behind "Read more". A longer structured description underneath is fine for rules and admin contacts.' : 'Two to five short paragraphs is plenty. The first sentence matters most because it is what people read when deciding whether to join.' }
+      ? { q: `How long can a ${P} group description be?`, a: p === 'whatsapp' ? 'WhatsApp does not publish a limit. Put the essentials in the first two lines, because WhatsApp hides the rest behind "Read more".' : 'Facebook does not publish a limit. Two to five short paragraphs is plenty; the first sentence matters most.' }
       : t === 'rules'
-        ? { q: `How many rules should a ${P} group have?`, a: p === 'facebook' ? 'Between 5 and 10. Facebook lets you add up to 10 rules, and fewer rules that you actually enforce work better than a long list.' : 'Five to ten short rules in a pinned message, plus a three to five line summary in the group description.' }
+        ? { q: `How many rules should a ${P} group have?`, a: p === 'facebook' ? 'Five to ten short rules that you actually enforce work better than a long list.' : 'Five to ten short rules in a pinned message, plus a three to five line summary in the group description.' }
         : { q: `When should I send a welcome message in a ${P} group?`, a: p === 'facebook' ? 'Once a week in a single post that tags all new members works for most groups. Very large groups can welcome daily.' : 'As soon as someone joins in small groups. In busy groups, send one welcome a day for everyone who joined.' },
+    { q: `Can I make money from my ${P} group?`, a: `Yes. Businesses pay group owners to share approved sponsored posts. See [${MONETIZE_ANCHOR[p]}](${MONETIZE_PATH[p]}).` },
   ];
   return applyOverride({
     path: hubPath(p, t),
     family: 'templates',
     eyebrow: `${P} Group Templates`,
     h1,
-    metaTitle: `${P} Group ${t === 'rules' ? 'Rules' : T}: ${templates.length} Templates + ${niches.length} Niche Examples`,
-    metaDescription: `Copy-paste ${P} group ${typeNoun(t)} templates and examples for ${niches.length} niches, plus tips on writing one that attracts the right members.`,
-    intro: `Free ${P} group ${typeNoun(t)} templates you can copy, edit, and paste in under a minute. Start with a general template below, or pick your niche for one written for your kind of group.`,
+    metaTitle: `${P} Group ${t === 'rules' ? 'Rules' : T}: ${total} Templates + ${niches.length} Niche Examples to Copy (2026)`,
+    metaDescription: `Copy-paste ${P} group ${typeNoun(t)} templates and examples for ${niches.length} niches, the platform's limits, and how to add it on Android and iPhone.`,
+    intro: `Above is the template most groups can use as it is. Below are ${rest.length} more styles, ${P}'s limits, how to add it on Android and iPhone, and versions for ${niches.length} niches.`,
+    lead: { label: `Best pick: ${best.label}`, text: best.text, note: best.note },
     breadcrumbs: [
       { label: 'Home', path: '/' },
       { label: 'Templates', path: '/templates' },
@@ -361,8 +481,8 @@ function buildHub(p: Platform, t: TemplateType): PseoPageData {
       { label: `${PLATFORM_LABEL[p === 'facebook' ? 'whatsapp' : 'facebook']} group ${typeNoun(t)} templates`, path: hubPath(p === 'facebook' ? 'whatsapp' : 'facebook', t) },
       { label: p === 'facebook' ? 'Facebook group post ideas' : 'WhatsApp group ideas', path: IDEAS_PATHS[p] },
     ],
-    updated: PSEO_UPDATED,
-  }, `${p}/${t}`, templates.length);
+    updated: REBUILD_UPDATED,
+  }, `${p}/${t}`, head.length);
 }
 
 function buildNichePage(p: Platform, t: TemplateType, n: Niche): PseoPageData {
@@ -370,12 +490,14 @@ function buildNichePage(p: Platform, t: TemplateType, n: Niche): PseoPageData {
   const T = TYPE_LABEL[t];
   const noun = typeNoun(t);
   const templates = generators[t](n, p);
+  const [best, ...rest] = templates;
   const sameCategory = niches.filter((x) => x.category === n.category && x.slug !== n.slug).slice(0, 6);
-  const blocks: PseoBlock[] = [
-    { type: 'h2', content: `${templates.length} ${n.name.toLowerCase()} ${P} group ${noun} templates` },
-    ...templates.map((x) => ({ type: 'copy' as const, label: x.label, text: x.text, note: x.note })),
-    { type: 'h2', content: `What to include in a ${n.name.toLowerCase()} group ${noun}` },
+  const head: PseoBlock[] = [
+    { type: 'h2', content: `${P} group ${noun} character limit` },
+    { type: 'p', content: LIMITS[p][t] },
+    ...examplesBlocks(`${rest.length} more ${n.name.toLowerCase()} ${P} group ${noun} examples`, rest),
   ];
+  const blocks: PseoBlock[] = [...head, { type: 'h2', content: `What to include in a ${n.name.toLowerCase()} group ${noun}` }];
   if (t === 'rules') {
     blocks.push(
       { type: 'p', content: `General rules like "be kind" apply to every group. These are the rules ${n.name.toLowerCase()} groups need on top of them:` },
@@ -396,8 +518,7 @@ function buildNichePage(p: Platform, t: TemplateType, n: Niche): PseoPageData {
   blocks.push(
     { type: 'h2', content: `Tips for ${P}` },
     { type: 'ul', items: TIPS[p][t] },
-    { type: 'h2', content: `How to add it to your ${P} group` },
-    { type: 'p', content: HOW_TO_EDIT[p][t] },
+    ...howToAdd(p, t),
     { type: 'h2', content: `More templates for ${n.name.toLowerCase()} groups` },
     {
       type: 'links',
@@ -406,29 +527,23 @@ function buildNichePage(p: Platform, t: TemplateType, n: Niche): PseoPageData {
         { label: `${n.name} ${PLATFORM_LABEL[p === 'facebook' ? 'whatsapp' : 'facebook']} group ${noun}`, path: nichePath(p === 'facebook' ? 'whatsapp' : 'facebook', t, n.slug) },
       ],
     },
-    { type: 'h2', content: `Can a ${n.name.toLowerCase()} group make money?` },
-    { type: 'p', content: `Yes. Engaged ${n.name.toLowerCase()} groups are exactly the audience that ${listJoin(n.sponsors)} want to reach. Instead of guessing with ads, they pay group owners to share approved, relevant offers with members.` },
-    { type: 'links', links: SPONSOR_GUIDES[p] },
-    {
-      type: 'cta', role: 'admin',
-      headline: `Get paid by brands that want to reach your ${n.name.toLowerCase()} group`,
-      body: `List your ${P} group on Rent My Group for free. You set the rates and approve every sponsored post, so your members only see offers that fit.`,
-      buttonText: 'List My Group Free',
-    },
+    ...incomeBlocks(p, n.name.toLowerCase(), n.sponsors),
   );
   const faq: PseoFaq[] = [
     { q: `Can I use these ${n.name.toLowerCase()} group ${noun} templates for free?`, a: 'Yes. Copy any template, replace the text in [brackets], and edit it to sound like you.' },
     { q: `How do I change the ${noun} of my ${P} group?`, a: HOW_TO_EDIT[p][t] },
     { q: `What should a ${n.name.toLowerCase()} group be about?`, a: `Most ${n.name.toLowerCase()} groups exist to help ${n.members} ${n.purpose}. Popular topics include ${listJoin(n.topics)}.` },
+    { q: `Can a ${n.name.toLowerCase()} ${P} group make money?`, a: `Yes. ${cap(listJoin(n.sponsors))} pay owners to share approved offers with members. See [${MONETIZE_ANCHOR[p]}](${MONETIZE_PATH[p]}).` },
   ];
   return applyOverride({
     path: nichePath(p, t, n.slug),
     family: 'templates',
     eyebrow: `${n.emoji} ${n.name} · ${P} Group ${T}`,
     h1: `${n.name} ${P} Group ${T}: ${templates.length} Copy-Paste Templates`,
-    metaTitle: `${n.name} ${P} Group ${T} Templates (Copy & Paste)`,
-    metaDescription: `${templates.length} ready-to-use ${P} group ${noun} templates for ${n.name.toLowerCase()} groups, written for ${n.members} who ${n.purpose}. Copy, edit, and paste.`,
-    intro: `Ready-to-use ${P} ${noun} templates for ${n.name.toLowerCase()} groups. Each one is written for ${n.members} who ${n.purpose}. Copy one, replace the [brackets], and paste it into your group.`,
+    metaTitle: `${n.name} ${P} Group ${T}: ${templates.length} Examples to Copy & Paste (2026)`,
+    metaDescription: `${templates.length} ready-to-use ${P} group ${noun} examples for ${n.name.toLowerCase()} groups, written for ${n.members} who ${n.purpose}. Copy in one tap.`,
+    intro: `The ${noun} above works for most ${n.name.toLowerCase()} groups as it is: copy it, replace the [brackets], and paste it into your group. Below are ${rest.length} more styles and how to add it on Android and iPhone.`,
+    lead: { label: `Best pick: ${best.label}`, text: best.text, note: best.note },
     breadcrumbs: [
       { label: 'Home', path: '/' },
       { label: 'Templates', path: '/templates' },
@@ -441,14 +556,15 @@ function buildNichePage(p: Platform, t: TemplateType, n: Niche): PseoPageData {
       ...sameCategory.map((x) => ({ label: `${x.name} ${P} group ${noun}`, path: nichePath(p, t, x.slug) })),
       { label: `All ${P} group ${noun} templates`, path: hubPath(p, t) },
     ],
-    updated: PSEO_UPDATED,
-  }, `${p}/${t}/${n.slug}`, templates.length);
+    updated: REBUILD_UPDATED,
+  }, `${p}/${t}/${n.slug}`, head.length);
 }
 
 function buildTemplatesIndex(): PseoPageData {
   const links: PseoLink[] = [];
   for (const p of PLATFORMS) for (const t of TEMPLATE_TYPES) {
-    links.push({ label: `${PLATFORM_LABEL[p]} group ${typeNoun(t)}`, path: hubPath(p, t), desc: `${niches.length} niche templates` });
+    const what = t === 'description' ? 'what the group is for, who should join and the key rules' : t === 'rules' ? 'rules you can pin or paste, from short to the full set' : 'messages that greet new members and get them talking';
+    links.push({ label: `${PLATFORM_LABEL[p]} group ${typeNoun(t)}`, path: hubPath(p, t), desc: `${cap(what)}; ${niches.length} niche versions` });
   }
   return {
     path: '/templates',
@@ -476,6 +592,8 @@ function buildTemplatesIndex(): PseoPageData {
           { label: 'WhatsApp group ideas', path: IDEAS_PATHS.whatsapp, desc: 'Games, daily activities, and monthly themes' },
         ],
       },
+      { type: 'h2', content: 'Turn your group into income' },
+      { type: 'p', content: `When your group is set up and active, businesses will pay to reach it. Read how to [${MONETIZE_ANCHOR.whatsapp}](${MONETIZE_PATH.whatsapp}) or [${MONETIZE_ANCHOR.facebook}](${MONETIZE_PATH.facebook}), and try the [group earnings calculator](${MONETIZE_PATH.whatsapp}#calculator).` },
       {
         type: 'cta', role: 'admin',
         headline: 'Built a great group? Get paid for it.',
@@ -488,7 +606,7 @@ function buildTemplatesIndex(): PseoPageData {
       { q: 'Do the templates work for Telegram or Discord groups too?', a: 'The WhatsApp templates work well for Telegram, and the Facebook rules templates adapt easily for Discord server rules. Adjust platform-specific features like pinned messages.' },
     ],
     related: [{ label: 'Guides for group owners and advertisers', path: '/guides' }, { label: 'Group how-to guides', path: '/how-to' }],
-    updated: PSEO_UPDATED,
+    updated: REBUILD_UPDATED,
   };
 }
 

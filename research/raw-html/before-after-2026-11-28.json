@@ -1,0 +1,380 @@
+{
+  "/": {
+    "before": {
+      "title": "Rent Ad Space in Facebook & WhatsApp Groups | Rent My Group",
+      "h1": null,
+      "h1Count": 0,
+      "firstSentence": null,
+      "words": 0,
+      "mainWords": 0,
+      "links": 0,
+      "canonical": "https://rentmygroup.com/",
+      "jsonLd": [
+        "Organization",
+        "ContactPoint",
+        "Service"
+      ]
+    },
+    "after": {
+      "title": "Rent My Group: Rent Ad Space in Facebook & WhatsApp Groups (2026)",
+      "h1": "Rent ad space in Facebook and WhatsApp groups",
+      "h1Count": 1,
+      "firstSentence": "Rent My Group lets group owners earn from sponsored posts they approve, and lets advertisers book those posts in Facebook, WhatsApp and Telegram groups whose members fit their customers.",
+      "words": 1422,
+      "mainWords": 1297,
+      "links": 67,
+      "canonical": "https://rentmygroup.com/",
+      "jsonLd": [
+        "Organization",
+        "WebSite",
+        "WebPage",
+        "WebApplication",
+        "Offer",
+        "FAQPage",
+        "Question",
+        "Answer"
+      ]
+    }
+  },
+  "/monetize-facebook-group": {
+    "before": {
+      "title": "Monetize Your Facebook Group",
+      "h1": null,
+      "h1Count": 0,
+      "firstSentence": null,
+      "words": 0,
+      "mainWords": 0,
+      "links": 0,
+      "canonical": "https://rentmygroup.com/monetize-facebook-group",
+      "jsonLd": [
+        "Organization",
+        "ContactPoint",
+        "Service"
+      ]
+    },
+    "after": {
+      "title": "How to Make Money From a Facebook Group (2026): 6 Ways, Ranked",
+      "h1": "How to Make Money From a Facebook Group",
+      "h1Count": 1,
+      "firstSentence": "You make money from a Facebook group by selling sponsored posts to businesses that want to reach your members, then adding affiliate links, paid extras, your own products, events or services once the group trusts you.",
+      "words": 1914,
+      "mainWords": 1789,
+      "links": 48,
+      "canonical": "https://rentmygroup.com/monetize-facebook-group",
+      "jsonLd": [
+        "BreadcrumbList",
+        "ListItem",
+        "WebPage",
+        "WebApplication",
+        "Offer",
+        "FAQPage",
+        "Question",
+        "Answer"
+      ]
+    }
+  },
+  "/monetize-whatsapp-group": {
+    "before": {
+      "title": "Monetize Your WhatsApp Group",
+      "h1": null,
+      "h1Count": 0,
+      "firstSentence": null,
+      "words": 0,
+      "mainWords": 0,
+      "links": 0,
+      "canonical": "https://rentmygroup.com/monetize-whatsapp-group",
+      "jsonLd": [
+        "Organization",
+        "ContactPoint",
+        "Service"
+      ]
+    },
+    "after": {
+      "title": "Monetize Your WhatsApp Group (2026): 6 Ways to Make Money, Ranked",
+      "h1": "How to Monetize a WhatsApp Group",
+      "h1Count": 1,
+      "firstSentence": "You monetize a WhatsApp group by charging businesses to share approved sponsored messages with your members, and by adding affiliate links, a paid premium group, your own products, paid listings or events.",
+      "words": 1795,
+      "mainWords": 1670,
+      "links": 48,
+      "canonical": "https://rentmygroup.com/monetize-whatsapp-group",
+      "jsonLd": [
+        "BreadcrumbList",
+        "ListItem",
+        "WebPage",
+        "WebApplication",
+        "Offer",
+        "FAQPage",
+        "Question",
+        "Answer"
+      ]
+    }
+  },
+  "/facebook-group-advertising": {
+    "before": {
+      "title": "Facebook Group Advertising",
+      "h1": null,
+      "h1Count": 0,
+      "firstSentence": null,
+      "words": 0,
+      "mainWords": 0,
+      "links": 0,
+      "canonical": "https://rentmygroup.com/facebook-group-advertising",
+      "jsonLd": [
+        "Organization",
+        "ContactPoint",
+        "Service"
+      ]
+    },
+    "after": {
+      "title": "Facebook Group Advertising (2026): Advertise in Facebook Groups in 4 Steps",
+      "h1": "Facebook Group Advertising",
+      "h1Count": 1,
+      "firstSentence": "Facebook group advertising means paying a group's admin to share your approved post with members, because Facebook's own ads cannot be placed inside groups.",
+      "words": 1305,
+      "mainWords": 1180,
+      "links": 45,
+      "canonical": "https://rentmygroup.com/facebook-group-advertising",
+      "jsonLd": [
+        "BreadcrumbList",
+        "ListItem",
+        "WebPage",
+        "WebApplication",
+        "Offer",
+        "FAQPage",
+        "Question",
+        "Answer"
+      ]
+    }
+  },
+  "/whatsapp-group-advertising": {
+    "before": {
+      "title": "WhatsApp Group Advertising",
+      "h1": null,
+      "h1Count": 0,
+      "firstSentence": null,
+      "words": 0,
+      "mainWords": 0,
+      "links": 0,
+      "canonical": "https://rentmygroup.com/whatsapp-group-advertising",
+      "jsonLd": [
+        "Organization",
+        "ContactPoint",
+        "Service"
+      ]
+    },
+    "after": {
+      "title": "WhatsApp Group Advertising (2026): Reach Group Members in 4 Steps",
+      "h1": "WhatsApp Group Advertising",
+      "h1Count": 1,
+      "firstSentence": "WhatsApp group advertising means paying a group's admin to send your approved message to the group, because WhatsApp has no ads inside group chats.",
+      "words": 1300,
+      "mainWords": 1175,
+      "links": 43,
+      "canonical": "https://rentmygroup.com/whatsapp-group-advertising",
+      "jsonLd": [
+        "BreadcrumbList",
+        "ListItem",
+        "WebPage",
+        "WebApplication",
+        "Offer",
+        "FAQPage",
+        "Question",
+        "Answer"
+      ]
+    }
+  },
+  "/group-advertising-marketplace": {
+    "before": {
+      "title": "Group Advertising Marketplace",
+      "h1": null,
+      "h1Count": 0,
+      "firstSentence": null,
+      "words": 0,
+      "mainWords": 0,
+      "links": 0,
+      "canonical": "https://rentmygroup.com/group-advertising-marketplace",
+      "jsonLd": [
+        "Organization",
+        "ContactPoint",
+        "Service"
+      ]
+    },
+    "after": {
+      "title": "Group Advertising Marketplace (2026): Buy Ad Space in Groups in 4 Steps",
+      "h1": "Group Advertising Marketplace",
+      "h1Count": 1,
+      "firstSentence": "A group advertising marketplace is where group owners list their communities with a price per sponsored post and advertisers book those posts, with the owner approving each one.",
+      "words": 1244,
+      "mainWords": 1119,
+      "links": 42,
+      "canonical": "https://rentmygroup.com/group-advertising-marketplace",
+      "jsonLd": [
+        "BreadcrumbList",
+        "ListItem",
+        "WebPage",
+        "WebApplication",
+        "Offer",
+        "FAQPage",
+        "Question",
+        "Answer"
+      ]
+    }
+  },
+  "/advertise-in-online-communities": {
+    "before": {
+      "title": "Advertise in Online Communities",
+      "h1": null,
+      "h1Count": 0,
+      "firstSentence": null,
+      "words": 0,
+      "mainWords": 0,
+      "links": 0,
+      "canonical": "https://rentmygroup.com/advertise-in-online-communities",
+      "jsonLd": [
+        "Organization",
+        "ContactPoint",
+        "Service"
+      ]
+    },
+    "after": {
+      "title": "Advertise in Online Communities (2026): 5 Community Types Compared",
+      "h1": "Advertise in Online Communities",
+      "h1Count": 1,
+      "firstSentence": "To advertise in an online community, you pay or partner with the person who runs it to share your message with members, because most communities do not sell ads through an ad network.",
+      "words": 1365,
+      "mainWords": 1240,
+      "links": 43,
+      "canonical": "https://rentmygroup.com/advertise-in-online-communities",
+      "jsonLd": [
+        "BreadcrumbList",
+        "ListItem",
+        "WebPage",
+        "WebApplication",
+        "Offer",
+        "FAQPage",
+        "Question",
+        "Answer"
+      ]
+    }
+  },
+  "/how-to-make-money-from-facebook-groups-2026": {
+    "before": {
+      "title": "How to Make Money From Facebook Groups in 2026",
+      "h1": null,
+      "h1Count": 0,
+      "firstSentence": null,
+      "words": 0,
+      "mainWords": 0,
+      "links": 0,
+      "canonical": "https://rentmygroup.com/how-to-make-money-from-facebook-groups-2026",
+      "jsonLd": [
+        "Organization",
+        "ContactPoint",
+        "Service"
+      ]
+    },
+    "after": {
+      "title": "Facebook Group Monetization (2026): 6 Methods Step by Step",
+      "h1": "Facebook Group Monetization in 2026: The Complete Guide",
+      "h1Count": 1,
+      "firstSentence": "Facebook group monetization works in this order: build a group members open every week, add sponsored posts from businesses that fit, then layer affiliate links, paid extras, your own products, events and consulting.",
+      "words": 1673,
+      "mainWords": 1548,
+      "links": 49,
+      "canonical": "https://rentmygroup.com/how-to-make-money-from-facebook-groups-2026",
+      "jsonLd": [
+        "BreadcrumbList",
+        "ListItem",
+        "WebPage",
+        "WebApplication",
+        "Offer",
+        "FAQPage",
+        "Question",
+        "Answer"
+      ]
+    }
+  },
+  "/templates/whatsapp-group-description": {
+    "before": {
+      "title": "WhatsApp Group Description Examples: 200+ to Copy & Paste",
+      "h1": "WhatsApp Group Descriptions: Templates and Examples",
+      "h1Count": 1,
+      "firstSentence": "Free WhatsApp group description templates you can copy, edit, and paste in under a minute.",
+      "words": 799,
+      "mainWords": 678,
+      "links": 77,
+      "canonical": "https://rentmygroup.com/templates/whatsapp-group-description",
+      "jsonLd": [
+        "Organization",
+        "ContactPoint",
+        "Service",
+        "BreadcrumbList",
+        "ListItem",
+        "WebPage",
+        "FAQPage",
+        "Question",
+        "Answer"
+      ]
+    },
+    "after": {
+      "title": "WhatsApp Group Description Examples: 200+ to Copy & Paste (2026)",
+      "h1": "WhatsApp Group Descriptions: Templates and Examples",
+      "h1Count": 1,
+      "firstSentence": "✨ Community group for members to share ideas, ask questions, and help each other.",
+      "words": 1085,
+      "mainWords": 960,
+      "links": 105,
+      "canonical": "https://rentmygroup.com/templates/whatsapp-group-description",
+      "jsonLd": [
+        "BreadcrumbList",
+        "ListItem",
+        "Article",
+        "FAQPage",
+        "Question",
+        "Answer"
+      ]
+    }
+  },
+  "/templates/whatsapp-group-rules/family": {
+    "before": {
+      "title": "Family WhatsApp Group Rules: Polite, Funny & Short Examples",
+      "h1": "Family WhatsApp Group Rules: Polite, Funny, and Short Versions",
+      "h1Count": 1,
+      "firstSentence": "Family groups need rules too, but they have to be gentle enough not to upset anyone.",
+      "words": 1115,
+      "mainWords": 994,
+      "links": 27,
+      "canonical": "https://rentmygroup.com/templates/whatsapp-group-rules/family",
+      "jsonLd": [
+        "Organization",
+        "ContactPoint",
+        "Service",
+        "BreadcrumbList",
+        "ListItem",
+        "WebPage",
+        "FAQPage",
+        "Question",
+        "Answer"
+      ]
+    },
+    "after": {
+      "title": "Family WhatsApp Group Rules: Polite, Funny & Short Examples (2026)",
+      "h1": "Family WhatsApp Group Rules: Polite, Funny, and Short Versions",
+      "h1Count": 1,
+      "firstSentence": "*👨‍👩‍👧‍👦 [Group Name] Rules* *1.",
+      "words": 1355,
+      "mainWords": 1230,
+      "links": 47,
+      "canonical": "https://rentmygroup.com/templates/whatsapp-group-rules/family",
+      "jsonLd": [
+        "BreadcrumbList",
+        "ListItem",
+        "Article",
+        "FAQPage",
+        "Question",
+        "Answer"
+      ]
+    }
+  }
+}

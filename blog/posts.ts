@@ -28,7 +28,7 @@ export const blogPosts: BlogPostData[] = [
     metaDescription: 'Learn 5 proven ways to make money from your Facebook group through sponsorships, cover photo ads, pinned posts, and more. Real earnings data included.',
     category: 'For Group Owners',
     readTime: '8 min read',
-    publishDate: 'May 2025',
+    publishDate: 'May 2026',
     excerpt: 'If you manage an active Facebook group, you are sitting on an asset that most admins dramatically underestimate. Here is how to turn your community into consistent income.',
     sections: [
       {
@@ -135,7 +135,7 @@ export const blogPosts: BlogPostData[] = [
     metaDescription: 'Learn how to earn money from your WhatsApp group through approved sponsorships and promotions — without spamming your members or breaking trust.',
     category: 'For Group Owners',
     readTime: '7 min read',
-    publishDate: 'May 2025',
+    publishDate: 'May 2026',
     excerpt: "WhatsApp groups are among the most undermonetised digital assets in existence. Millions of admins manage engaged communities without realising that audience has real commercial value.",
     sections: [
       {
@@ -223,7 +223,7 @@ export const blogPosts: BlogPostData[] = [
     metaDescription: 'Not sure what to charge for Facebook group sponsored posts? Use our pricing benchmarks, CPM formula, and rate guide to set the right price for your group size and niche.',
     category: 'For Group Owners',
     readTime: '9 min read',
-    publishDate: 'May 2025',
+    publishDate: 'May 2026',
     excerpt: 'Pricing is the question every group admin asks first — and the one that stops most of them from monetising at all. This guide gives you a clear framework to price with confidence.',
     sections: [
       {
@@ -322,7 +322,7 @@ export const blogPosts: BlogPostData[] = [
     metaDescription: 'Learn what ad space exists in Facebook groups, how to find and vet advertisers, and how to sell sponsorships efficiently as a group admin.',
     category: 'For Group Owners',
     readTime: '8 min read',
-    publishDate: 'May 2025',
+    publishDate: 'May 2026',
     excerpt: 'Selling ad space in a Facebook group is a legitimate and increasingly common income stream for active community managers. The demand is there — here is how to access it.',
     sections: [
       {
@@ -409,7 +409,7 @@ export const blogPosts: BlogPostData[] = [
     metaDescription: 'Learn what to include in a Facebook group media kit, which metrics matter to advertisers, and how to use your media kit to land group sponsorships.',
     category: 'For Group Owners',
     readTime: '7 min read',
-    publishDate: 'May 2025',
+    publishDate: 'May 2026',
     excerpt: 'A media kit is your group\'s sales document. It tells potential sponsors everything they need to decide whether your group is the right place for their budget — and it signals that you mean business.',
     sections: [
       {
@@ -530,7 +530,7 @@ export const blogPosts: BlogPostData[] = [
     metaDescription: 'Discover 7 proven ways Facebook group admins can earn money from their communities — from sponsored posts to digital products. Ranked by earning potential.',
     category: 'For Group Owners',
     readTime: '9 min read',
-    publishDate: 'May 2025',
+    publishDate: 'May 2026',
     excerpt: "Managing a Facebook group is effectively a part-time job. Here are the 7 best ways active admins are turning that work into real, recurring income.",
     sections: [
       {
@@ -599,7 +599,7 @@ export const blogPosts: BlogPostData[] = [
     metaDescription: 'Learn how to find, approach, and close sponsors for your Facebook group — from direct outreach techniques to marketplace listing strategies.',
     category: 'For Group Owners',
     readTime: '8 min read',
-    publishDate: 'May 2025',
+    publishDate: 'May 2026',
     excerpt: "Getting sponsors for your Facebook group is not as complicated as most admins assume — but it does require knowing where to look and how to approach the right brands.",
     sections: [
       {
@@ -871,7 +871,7 @@ export const blogPosts: BlogPostData[] = [
     metaDescription: 'Yes, you can make money from a WhatsApp group. Learn how WhatsApp group admins earn from sponsorships, the legitimate approach, and how to get started.',
     category: 'For Group Owners',
     readTime: '6 min read',
-    publishDate: 'May 2025',
+    publishDate: 'May 2026',
     excerpt: 'The short answer is yes. WhatsApp group admins are increasingly earning consistent income by connecting their communities with relevant advertisers — and the opportunity is still early.',
     sections: [
       {
@@ -961,7 +961,7 @@ export const blogPosts: BlogPostData[] = [
     metaDescription: 'Learn how to price WhatsApp group sponsorships with confidence. Includes pricing benchmarks by group size, factors that affect your rate, and negotiation tips.',
     category: 'For Group Owners',
     readTime: '8 min read',
-    publishDate: 'May 2025',
+    publishDate: 'May 2026',
     excerpt: 'Pricing WhatsApp group promotions is both simpler and more nuanced than most admins expect. This guide gives you the benchmarks and framework to charge what you are worth.',
     sections: [
       {
@@ -1051,7 +1051,7 @@ export const blogPosts: BlogPostData[] = [
     metaDescription: 'The complete guide to Facebook group sponsorships for admins. Learn how to set up, find sponsors, create packages, manage relationships, and get paid.',
     category: 'For Group Owners',
     readTime: '12 min read',
-    publishDate: 'May 2025',
+    publishDate: 'May 2026',
     excerpt: "The definitive admin's guide to Facebook group sponsorships — from setting up your first package to managing ongoing sponsor relationships and getting paid reliably.",
     sections: [
       {

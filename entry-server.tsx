@@ -8,7 +8,7 @@ import { Footer } from './components/Footer.tsx';
 import { PseoPage } from './components/pseo/PseoPage.tsx';
 import { BlogPost } from './components/BlogPost.tsx';
 import { BlogIndex } from './components/BlogIndex.tsx';
-import { getPseoPage, allPseoPaths, pseoJsonLd, pseoToMarkdown } from './pseo/routes.ts';
+import { getPseoPage, allPseoPaths, pseoJsonLd, pseoToMarkdown, isIndexable } from './pseo/routes.ts';
 import { blogPosts, BlogPostData, BlogSectionType } from './blog/posts.ts';
 import { SITE_ORIGIN } from './pseo/types.ts';
 
@@ -21,7 +21,17 @@ export interface RenderedPage {
   markdown: string;
   lastmod?: string;
   section: string; // grouping for llms.txt / sitemap.md
+  indexable: boolean;
 }
+
+// Real content dates for blog posts (git history of blog/posts.ts):
+// all posts were published 2026-05-13; wave 4 (2026-11-19) added the WhatsApp
+// sponsors post and expanded the Facebook sponsors post.
+const BLOG_UPDATED: Record<string, string> = {
+  'how-to-get-sponsors-for-whatsapp-group': '2026-11-19',
+  'how-to-get-sponsors-for-facebook-group': '2026-11-19',
+};
+const BLOG_PUBLISHED = '2026-05-13';
 
 const noop = () => {};
 
@@ -62,7 +72,7 @@ const blogPostMd = (p: BlogPostData) => [
 
 // ─── Public API ──────────────────────────────────────────────────────────────
 export function listRoutes(): string[] {
-  return ['/blog', ...blogPosts.map((p) => `/blog/${p.slug}`), ...allPseoPaths()];
+  return [...allPseoPaths(), '/blog', ...blogPosts.map((p) => `/blog/${p.slug}`)];
 }
 
 export function render(path: string): RenderedPage | null {
@@ -70,7 +80,7 @@ export function render(path: string): RenderedPage | null {
     const title = 'Blog: Group Monetization & Community Advertising | Rent My Group';
     const description = 'Strategies, pricing guides, and tools for Facebook and WhatsApp group owners. Learn how to earn from sponsorships and reach niche audiences through community advertising.';
     return {
-      path, title, description, section: 'Blog',
+      path, title, description, section: 'Blog', indexable: true, lastmod: '2026-11-19',
       html: shell(path, <BlogIndex onOpenModal={noop} onNavigate={noop} />),
       markdown: [`# Rent My Group Blog`, '', description, '', ...blogPosts.map((p) => `- [${p.title}](${SITE_ORIGIN}/blog/${p.slug}): ${p.excerpt}`), ''].join('\n'),
     };
@@ -79,7 +89,8 @@ export function render(path: string): RenderedPage | null {
     const post = blogPosts.find((p) => `/blog/${p.slug}` === path);
     if (!post) return null;
     return {
-      path, title: post.metaTitle, description: post.metaDescription, section: 'Blog',
+      path, title: post.metaTitle, description: post.metaDescription, section: 'Blog', indexable: true,
+      lastmod: BLOG_UPDATED[post.slug] ?? BLOG_PUBLISHED,
       html: shell(path, <BlogPost slug={post.slug} onOpenModal={noop} onNavigate={noop} />),
       markdown: blogPostMd(post),
     };
@@ -92,7 +103,8 @@ export function render(path: string): RenderedPage | null {
     description: page.metaDescription,
     jsonLd: pseoJsonLd(page),
     lastmod: page.updated,
-    section: page.family === 'guides' ? 'Guides' : page.family === 'how-to' ? 'How-to' : path.split('/').length > 3 ? 'Niche templates' : 'Templates',
+    indexable: isIndexable(path),
+    section: page.family === 'home' || page.family === 'money' ? 'Product' : page.family === 'guides' ? 'Guides' : page.family === 'how-to' ? 'How-to' : path.split('/').length > 3 ? 'Niche templates' : 'Templates',
     html: shell(path, <PseoPage path={path} onOpenModal={noop} onNavigate={noop} />),
     markdown: pseoToMarkdown(page),
   };

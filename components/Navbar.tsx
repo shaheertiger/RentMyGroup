@@ -67,7 +67,7 @@ export const Navbar: React.FC<NavbarProps> = ({ onOpenModal, onNavigate, current
             </div>
 
             <button 
-              className="md:hidden text-slate-900 p-3 -mr-2 active:bg-slate-100 rounded-full transition-colors flex items-center justify-center cursor-pointer" 
+              aria-label="Open menu" className="md:hidden text-slate-900 p-3 -mr-2 active:bg-slate-100 rounded-full transition-colors flex items-center justify-center cursor-pointer" 
               onClick={() => setMobileMenuOpen(true)} 
             >
               <Menu size={24} />

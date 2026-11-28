@@ -11,7 +11,6 @@ const ROOT = resolve(import.meta.dirname, '..');
 const DIST = join(ROOT, 'dist');
 const SSR_DIR = join(ROOT, 'dist-ssr');
 const ORIGIN = 'https://rentmygroup.com';
-const TODAY = new Date().toISOString().slice(0, 10);
 
 const { render, listRoutes } = await import(pathToFileURL(join(SSR_DIR, 'entry-server.js')).href);
 const template = readFileSync(join(DIST, 'index.html'), 'utf8');
@@ -40,11 +39,15 @@ function withMeta(path, title, description) {
     .replace(/(<meta name="twitter:description" id="twitter-desc" content=")[^"]*(")/, `$1${d}$2`);
 }
 
+const ROBOTS_INDEX = 'index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1';
+
 function toHtml(page) {
   const html = withMeta(page.path, page.title, page.description)
+    .replace(/(<meta name="robots" content=")[^"]*(")/, `$1${page.indexable ? ROBOTS_INDEX : 'noindex, follow'}$2`)
     .replace('<div id="root"></div>', `<div id="root">${page.html}</div>`);
+  const twin = page.path === '/' ? '/index.md' : `${page.path}.md`;
   const extraHead = [
-    `<link rel="alternate" type="text/markdown" href="${page.path}.md" />`,
+    `<link rel="alternate" type="text/markdown" href="${twin}" />`,
     page.jsonLd
       ? `<script type="application/ld+json" id="pseo-jsonld">${JSON.stringify(page.jsonLd).replace(/</g, '\\u003c')}</script>`
       : '',
@@ -52,57 +55,24 @@ function toHtml(page) {
   return html.replace('</head>', `    ${extraHead}\n  </head>`);
 }
 
-// ─── Render every route ──────────────────────────────────────────────────────
+if (!template.includes('<div id="root"></div>')) throw new Error('index.html root marker not found');
+
+// ─── Render every route (homepage and money pages first) ────────────────────
 const pages = [];
 for (const path of listRoutes()) {
   const page = render(path);
   if (!page) throw new Error(`No page rendered for ${path}`);
-  if (!template.includes('<div id="root"></div>')) throw new Error('index.html root marker not found');
-  write(`${path}.html`, toHtml(page));
-  write(`${path}.md`, page.markdown.endsWith('\n') ? page.markdown : `${page.markdown}\n`);
+  write(path === '/' ? 'index.html' : `${path}.html`, toHtml(page));
+  write(path === '/' ? 'index.md' : `${path}.md`, page.markdown.endsWith('\n') ? page.markdown : `${page.markdown}\n`);
   pages.push(page);
 }
+const money = pages.filter((p) => p.section === 'Product');
 
-// ─── Hand-written pages that are still client-rendered ──────────────────────
-const STATIC_PAGES = [
-  { path: '/', title: 'Rent My Group: Rent Ad Space in Facebook & WhatsApp Groups', desc: 'Marketplace connecting advertisers with Facebook, WhatsApp, Telegram, and online group owners.' },
-  { path: '/how-to-make-money-from-facebook-groups-2026', title: 'How to Make Money From Facebook Groups in 2026', desc: 'Six methods to monetize a Facebook group without losing member trust.' },
-  { path: '/facebook-group-advertising', title: 'Facebook Group Advertising', desc: 'Advertise inside active Facebook groups through admin-approved promotions.' },
-  { path: '/whatsapp-group-advertising', title: 'WhatsApp Group Advertising', desc: 'Place approved promotions inside relevant WhatsApp groups.' },
-  { path: '/monetize-facebook-group', title: 'Monetize Your Facebook Group', desc: 'Earn from sponsored posts in your Facebook group. Free to list.' },
-  { path: '/monetize-whatsapp-group', title: 'Monetize Your WhatsApp Group', desc: 'Earn from approved sponsored messages in your WhatsApp group.' },
-  { path: '/group-advertising-marketplace', title: 'Group Advertising Marketplace', desc: 'Buy and sell ad space in niche online communities.' },
-  { path: '/advertise-in-online-communities', title: 'Advertise in Online Communities', desc: 'Why community advertising beats algorithm-driven ads.' },
-];
-
-// Give each hand-written page its own HTML file (client-rendered body, correct
-// head). Without a file these URLs depended on the SPA rewrite in vercel.json,
-// which never matched under cleanUrls, so they returned 404 in production.
-for (const p of STATIC_PAGES.slice(1)) write(`${p.path}.html`, withMeta(p.path, p.title, p.desc));
-
-write('index.md', [
-  '# Rent My Group',
-  '',
-  '> Rent My Group is a marketplace where advertisers pay Facebook, WhatsApp, and Telegram group owners to share approved, relevant sponsored posts with their communities. Group owners list for free, set their own rates, and approve every post.',
-  '',
-  '## Pages',
-  '',
-  ...STATIC_PAGES.slice(1).map((p) => `- [${p.title}](${ORIGIN}${p.path}): ${p.desc}`),
-  '',
-  '## Resources',
-  '',
-  `- [Free group templates](${ORIGIN}/templates): descriptions, rules, and welcome messages for Facebook and WhatsApp groups`,
-  `- [Guides](${ORIGIN}/guides): promoting, monetizing, and advertising in groups`,
-  `- [How-to guides](${ORIGIN}/how-to): step-by-step help for Facebook, WhatsApp, Telegram, and Discord groups`,
-  `- [Blog](${ORIGIN}/blog)`,
-  '',
-].join('\n'));
-
-// ─── sitemap.xml ─────────────────────────────────────────────────────────────
-const urls = [
-  ...STATIC_PAGES.map((p) => ({ loc: `${ORIGIN}${p.path === '/' ? '/' : p.path}`, lastmod: TODAY })),
-  ...pages.map((p) => ({ loc: `${ORIGIN}${p.path}`, lastmod: p.lastmod ?? TODAY })),
-];
+// ─── sitemap.xml: indexable 200 URLs only, money pages first, real lastmod ──
+const urls = pages.filter((p) => p.indexable).map((p) => {
+  if (!p.lastmod) throw new Error(`No lastmod for ${p.path}`);
+  return { loc: `${ORIGIN}${p.path}`, lastmod: p.lastmod };
+});
 write('sitemap.xml', [
   '<?xml version="1.0" encoding="UTF-8"?>',
   '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">',
@@ -110,6 +80,7 @@ write('sitemap.xml', [
   '</urlset>',
   '',
 ].join('\n'));
+write('sitemap-urls.json', JSON.stringify(urls, null, 0));
 
 // ─── llms.txt + sitemap.md (dualmark / llmstxt.org) ──────────────────────────
 const bySection = new Map();
@@ -117,7 +88,7 @@ for (const p of pages) {
   if (!bySection.has(p.section)) bySection.set(p.section, []);
   bySection.get(p.section).push(p);
 }
-const SECTION_ORDER = ['Guides', 'How-to', 'Templates', 'Blog', 'Niche templates'];
+const SECTION_ORDER = ['Product', 'Guides', 'How-to', 'Templates', 'Blog', 'Niche templates'];
 
 write('llms.txt', [
   '# Rent My Group',
@@ -126,9 +97,9 @@ write('llms.txt', [
   '',
   '## Product',
   '',
-  ...STATIC_PAGES.map((p) => `- [${p.title}](${ORIGIN}${p.path === '/' ? '/index.md' : p.path}): ${p.desc}`),
+  ...money.map((p) => `- [${p.title}](${ORIGIN}${p.path === '/' ? '/index.md' : `${p.path}.md`}): ${p.description}`),
   '',
-  ...SECTION_ORDER.filter((s) => s !== 'Niche templates').flatMap((s) => [
+  ...SECTION_ORDER.filter((s) => s !== 'Niche templates' && s !== 'Product').flatMap((s) => [
     `## ${s}`,
     '',
     ...(bySection.get(s) ?? []).map((p) => `- [${p.title}](${ORIGIN}${p.path}.md): ${p.description}`),
@@ -148,9 +119,6 @@ write('sitemap.md', [
     ...(bySection.get(s) ?? []).map((p) => `- [${p.title}](${p.path}.md)`),
     '',
   ]),
-  '## Pages',
-  '- [Home](/index.md)',
-  '',
 ].join('\n'));
 
 // ─── robots.txt ──────────────────────────────────────────────────────────────
@@ -164,4 +132,5 @@ write('robots.txt', [
 ].join('\n'));
 
 rmSync(SSR_DIR, { recursive: true, force: true });
+rmSync(join(DIST, 'index.html.tmp'), { force: true });
 console.log(`prerender: ${pages.length} pages (+ .md twins), sitemap.xml (${urls.length} urls), llms.txt, sitemap.md, robots.txt`);
