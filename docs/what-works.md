@@ -56,3 +56,11 @@ Baselines are Search Console, Nov 1–28. "n/a" means the page was not broken ou
 - **Group description:** the answer comes first, then the platform links, 3 Telegram examples, and the one-liners as copy cards.
 - **Introduction:** H2s "Introduction in a WhatsApp Group: Examples" and "How to Introduce Yourself in a WhatsApp Group Chat".
 - **Discord link:** answer-first, 3-step lists for desktop, phone and web, a link-type table, a troubleshooting table, and the 4 H2s from the brief, with facts cited to Discord's support pages. The custom-invite-link page dropped an unverified "Partner/Verified" claim and now uses Discord's 30-day rule.
+
+### 2026-11-28: SERP-driven additions (from the owner's search screenshots). No titles changed.
+
+| Date | URL | Change | Why (what the search results showed) |
+| --- | --- | --- | --- |
+| 2026-11-28 | /templates/whatsapp-group-welcome-message | New first line (the 3-part formula); H2 "Short WhatsApp Group Welcome Messages by Group Type" (6 templates); H2 "First Message to Start a WhatsApp Group" (3 templates); 3 FAQs | AI Overview groups short welcomes by group type; the snippets that win state the formula first; People Also Ask: "How to start a WhatsApp group message?", "What's the first message…?", "How do I write a welcome message to a group?" |
+| 2026-11-28 | /templates/whatsapp-group-welcome-message/church | H2 "Church Welcome Speech for Sunday Service (Short Examples)" (4 templates) | The top results are spoken Sunday-service welcome speeches |
+| 2026-11-28 | /templates/whatsapp-group-welcome-message/islamic | H2 "Islamic Welcome Greeting for a Gathering or Event" (3 templates) | A result leads with "I warmly welcome all of you with the Islamic greeting" |

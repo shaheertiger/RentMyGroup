@@ -153,6 +153,65 @@ export const STEP2_OVERRIDES: Record<string, (base: PageOverride | undefined) =>
     updated: UPDATED,
   }),
 
+  // Welcome parent: SERP for "whatsapp group welcome message" shows an AI Overview grouped by group type and
+  // snippets that state the formula first; "starting group message whatsapp example" shows People Also Ask:
+  // how to start a group message, good introduction, first message, how to write a welcome message.
+  'whatsapp/welcome-message': (base) => ({
+    ...base,
+    answer: 'A good WhatsApp group welcome message has 3 parts: greet the person by name, say what the group is for, and point to the rules with one easy question to answer.',
+    extraBlocks: [
+      { type: 'h2', content: 'Short WhatsApp Group Welcome Messages by Group Type' },
+      { type: 'copy', label: 'Friends', text: 'Welcome to the gang, [Name]! 🎉 Plans, memes and zero spam. Tell us your go-to snack for movie night.' },
+      { type: 'copy', label: 'Family', text: 'Welcome to the family group, [Name]! ❤️ News, photos and birthdays all live here. Say hi to everyone!' },
+      { type: 'copy', label: 'Office or team', text: 'Welcome to the team chat, [Name] 👋 Updates and quick questions go here; the rules are in the description. What will you be working on?' },
+      { type: 'copy', label: 'Class or study', text: 'Welcome, [Name]! 📚 Notes, doubts and exam dates are shared here. Which subject could you use help with?' },
+      { type: 'copy', label: 'Community or residents', text: 'Welcome to the neighbourhood group, [Name] 🏡 Notices and local tips are posted here. Which street or block are you on?' },
+      { type: 'copy', label: 'Customers (business)', text: 'Welcome to [Business Name] updates, [Name]! 🛍️ Offers and new arrivals, never spam. To order, message [number].' },
+      { type: 'h2', content: 'First Message to Start a WhatsApp Group' },
+      { type: 'p', content: 'The first message in a new group sets its tone. Say who you are, why the group exists, what to post and what not to, then ask everyone one easy question so the chat starts moving.' },
+      { type: 'copy', label: 'Opening message (any group)', text: '👋 Hi everyone, and welcome to *[Group Name]*!\n\nI started this group so we can [purpose].\n✅ Share: [topics]\n🚫 Please avoid: spam, forwards, off-topic chat\n\nTo kick things off: tell us your name and [one easy question].' },
+      { type: 'copy', label: 'Opening message (event or trip)', text: '📢 Welcome, everyone! This group is for [event / trip] on [date]. I will post timings, location and changes here, so please keep it to event messages. Reply 👍 so I know you have seen this.' },
+      { type: 'copy', label: 'Opening message (announcements only)', text: '📌 Welcome to [Group Name]. Only admins post here, so you will get updates without the noise: about [number] messages a week. Questions? Message [Name] directly.' },
+      ...(base?.extraBlocks ?? []),
+    ],
+    extraFaq: [
+      { q: 'How do I write a welcome message for a WhatsApp group?', a: 'Greet the person by name, say in one line what the group is for, point to the rules (usually in the group description) and ask one easy question so they reply. Keep it short enough to read on one phone screen.' },
+      { q: 'How do I start a WhatsApp group message?', a: 'Open with a greeting and who you are, then say why the group exists, what members should share and what to avoid. End with a question everyone can answer, such as their name and where they are from.' },
+      { q: 'What should be the first message in a WhatsApp group?', a: 'A short welcome from the admin that states the purpose, two or three rules and one question to get people talking. Pin it so people who join later see it too.' },
+      ...(base?.extraFaq ?? []),
+    ],
+    updated: UPDATED,
+  }),
+
+  // Church welcome (#4.1, title unchanged): the SERP for church welcome messages is led by spoken
+  // Sunday-service welcome speeches, so add short ones people can read out or post.
+  'whatsapp/welcome-message/church': (base) => ({
+    ...base,
+    extraBlocks: [
+      ...(base?.extraBlocks ?? []),
+      { type: 'h2', content: 'Church Welcome Speech for Sunday Service (Short Examples)' },
+      { type: 'p', content: 'Short welcomes to read out at the start of a service. Each one also works as the morning post in the church WhatsApp group.' },
+      { type: 'copy', label: 'Sunday service welcome (short)', text: 'Good morning, church family, and welcome to [Church Name]! Whether this is your first Sunday or your hundredth, we are glad you are here. Let us lift our hearts and worship together.' },
+      { type: 'copy', label: 'Welcome for first-time visitors', text: 'A special welcome to everyone visiting us today. You are not here by accident. After the service, please stop by the welcome desk so we can say hello properly and pray with you.' },
+      { type: 'copy', label: 'Welcome with a verse', text: 'Welcome to the house of the Lord! "This is the day which the LORD hath made; we will rejoice and be glad in it." (Psalm 118:24) We are so glad you chose to worship with us this morning.' },
+      { type: 'copy', label: 'Special service or celebration', text: 'Good morning and welcome to our [anniversary / harvest / Christmas] service! Today we celebrate God\'s faithfulness to [Church Name]. A warm welcome to our guests and families. Please feel at home.' },
+    ],
+    updated: UPDATED,
+  }),
+
+  // Islamic welcome (#3.2, title unchanged): add spoken welcomes for gatherings (the SERP shows the Islamic greeting used in welcome addresses).
+  'whatsapp/welcome-message/islamic': (base) => ({
+    ...base,
+    extraBlocks: [
+      ...(base?.extraBlocks ?? []),
+      { type: 'h2', content: 'Islamic Welcome Greeting for a Gathering or Event' },
+      { type: 'copy', label: 'Opening a gathering', text: 'Assalamu alaikum wa rahmatullahi wa barakatuh. I warmly welcome you all to [event / halaqa]. JazakAllahu khairan for taking the time to be here. May Allah put barakah in our gathering and accept it from us.' },
+      { type: 'copy', label: 'School or madrasa welcome', text: 'Assalamu alaikum, dear parents and students. Welcome to a new term at [School / Madrasa Name]. We pray this year brings you knowledge, good character and closeness to Allah. Our doors are always open.' },
+      { type: 'copy', label: 'Eid gathering', text: 'Eid Mubarak and Assalamu alaikum, everyone! Welcome to our Eid gathering at [place]. May Allah accept our fasts and prayers, and fill your homes with joy. 🌙' },
+    ],
+    updated: UPDATED,
+  }),
+
   // 7. Rules parent: 8 impressions, #7.6; ~3,300 US searches/month for rules queries
   'whatsapp/rules': (base) => ({
     ...base,
