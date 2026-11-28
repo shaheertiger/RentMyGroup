@@ -66,6 +66,25 @@ for (const [path, r] of pages) {
     if (!r.jsonLdTypes.includes('WebApplication') || !r.jsonLdTypes.includes('FAQPage')) fail(path, `JSON-LD missing WebApplication/FAQPage (${r.jsonLdTypes})`);
   }
 
+  // Step 0: BreadcrumbList on every page.
+  if (!r.jsonLdTypes.includes('BreadcrumbList')) fail(path, 'JSON-LD missing BreadcrumbList');
+  // Facts we could not verify on the platform's own help pages stay off the site.
+  if (/2,048|2048 characters/.test(r.text)) fail(path, 'states a WhatsApp description limit that WhatsApp\'s Help Center does not publish');
+
+  // Step 1: template pages are mobile-first: H1, one-line answer, then 3 templates with Copy + character count before any H2.
+  if (path.startsWith('/templates/') && r.mainHtml.includes('data-copy-box="lead"')) {
+    const h2 = r.mainHtml.search(/<h2[\s>]/);
+    const above = h2 >= 0 ? r.mainHtml.slice(0, h2) : r.mainHtml;
+    const answer = above.indexOf('data-answer');
+    const h1 = above.search(/<h1[\s>]/);
+    if (answer < 0 || answer < h1 || answer > above.indexOf('data-copy-box="lead"')) fail(path, 'no one-line answer between the H1 and the first template');
+    const boxes = (above.match(/data-copy-box="/g) || []).length;
+    if (boxes < 3) fail(path, `${boxes} templates above the first H2 (< 3)`);
+    const all = (r.mainHtml.match(/data-copy-box="/g) || []).length;
+    const counts = (r.mainHtml.match(/data-char-count="/g) || []).length;
+    if (counts !== all) fail(path, `${all - counts} template card(s) without a character count`);
+  }
+
   const tm = path.match(TEMPLATE_RE);
   if (tm) {
     const lead = r.mainHtml.indexOf('data-copy-box="lead"');
@@ -80,6 +99,8 @@ for (const [path, r] of pages) {
 for (const [t, ps] of titles) if (ps.length > 1) fail(ps.join(', '), `duplicate title "${t}"`);
 for (const [d, ps] of descs) if (ps.length > 1) fail(ps.join(', '), `duplicate meta description`);
 if (new Set(urls.map((u) => u.lastmod)).size < 2) fail('sitemap', 'every lastmod is identical');
+const today = new Date().toISOString().slice(0, 10);
+for (const u of urls) if (!/^\d{4}-\d{2}-\d{2}$/.test(u.lastmod) || u.lastmod > today) fail(u.loc, `bad lastmod ${u.lastmod}`);
 
 // ─── Link graph: in-content links in, click depth ───────────────────────────
 const norm = (href) => {

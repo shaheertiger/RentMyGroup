@@ -115,14 +115,27 @@ function withTemplateBasics(page: PseoPageData): PseoPageData {
   if (page.family !== 'templates' || page.path === '/templates') return page;
   let blocks = page.blocks;
   let lead = page.lead;
-  if (!lead) {
+  let top = page.top;
+  // Mobile-first (Step 1): H1, a one-line answer, then the first 3 templates; intro and the rest below.
+  const take = () => {
     const i = blocks.findIndex((b) => b.type === 'copy');
-    if (i >= 0) {
-      const c = blocks[i] as Extract<PseoBlock, { type: 'copy' }>;
-      lead = { label: `Best pick: ${c.label}`, text: c.text, note: c.note };
-      blocks = [...blocks.slice(0, i), ...blocks.slice(i + 1)];
-    }
+    if (i < 0) return null;
+    const c = blocks[i] as Extract<PseoBlock, { type: 'copy' }>;
+    blocks = [...blocks.slice(0, i), ...blocks.slice(i + 1)];
+    return { label: c.label, text: c.text, note: c.note };
+  };
+  if (!lead) {
+    const c = take();
+    if (c) lead = { ...c, label: `Best pick: ${c.label}` };
   }
+  if (!top && lead) top = [take(), take()].filter((c): c is NonNullable<typeof c> => !!c);
+  // Drop headings left with nothing under them after the templates moved up.
+  blocks = blocks.filter((b, i) => {
+    if (b.type !== 'h2' && b.type !== 'h3') return true;
+    const next = blocks[i + 1];
+    return !!next && !(next.type === 'h2' || (b.type === 'h3' && next.type === 'h3'));
+  });
+  const answer = page.answer ?? (lead ? 'Tap Copy on any template below, replace the [brackets] and paste it into your group.' : undefined);
   const p = platformOf(page.path) ?? 'whatsapp';
   const hasMonetize = blocks.some((b) => 'content' in b && typeof b.content === 'string' && b.content.includes(`](${MONETIZE_PATH[p]})`));
   if (!hasMonetize) {
@@ -132,7 +145,7 @@ function withTemplateBasics(page: PseoPageData): PseoPageData {
       { type: 'p', content: `Once your group is active, businesses will pay to reach it. You can [${anchor}](${MONETIZE_PATH[p]}): list the group for free, set your own price, and approve every sponsored post.` },
       { type: 'calculator-teaser', platform: p }];
   }
-  return { ...page, lead, blocks, updated: REBUILD_UPDATED };
+  return { ...page, answer, lead, top, blocks, updated: REBUILD_UPDATED };
 }
 
 export function getPseoPage(path: string): PseoPageData | null {
@@ -152,9 +165,15 @@ export function allPseoPaths(): string[] {
 
 const abs = (path: string) => `${SITE_ORIGIN}${path === '/' ? '/' : path}`;
 
+/** BreadcrumbList for every page (Step 0). Shared with the blog pages in entry-server.tsx. */
+export const breadcrumbLd = (crumbs: PseoLink[]) => ({
+  '@type': 'BreadcrumbList',
+  itemListElement: crumbs.map((b, i) => ({ '@type': 'ListItem', position: i + 1, name: b.label, item: abs(b.path) })),
+});
+
 export function pseoJsonLd(page: PseoPageData): object {
   const url = abs(page.path);
-  const graph: object[] = [];
+  const graph: object[] = [breadcrumbLd(page.breadcrumbs.length ? page.breadcrumbs : [{ label: 'Home', path: '/' }])];
   if (page.family === 'home') {
     graph.push(
       {
@@ -166,11 +185,6 @@ export function pseoJsonLd(page: PseoPageData): object {
       },
       { '@type': 'WebSite', '@id': `${SITE_ORIGIN}/#website`, url: `${SITE_ORIGIN}/`, name: 'Rent My Group', publisher: { '@id': `${SITE_ORIGIN}/#organization` } },
     );
-  } else {
-    graph.push({
-      '@type': 'BreadcrumbList',
-      itemListElement: page.breadcrumbs.map((b, i) => ({ '@type': 'ListItem', position: i + 1, name: b.label, item: abs(b.path) })),
-    });
   }
   const isArticle = page.family === 'templates' ? page.path !== '/templates' : page.family === 'how-to' || page.family === 'guides';
   graph.push({
@@ -273,7 +287,8 @@ export function pseoToMarkdown(page: PseoPageData): string {
     '',
     `# ${page.h1}`,
     '',
-    ...(page.lead ? [`**${page.lead.label}**`, '', '```text', page.lead.text, '```', ''] : []),
+    ...(page.answer ? [md(page.answer), ''] : []),
+    ...[page.lead, ...(page.top ?? [])].filter((c): c is NonNullable<typeof c> => !!c).flatMap((c) => [`**${c.label}**`, '', '```text', c.text, '```', '']),
     md(page.intro),
     '',
     ...page.blocks.flatMap((b) => [blockToMarkdown(b, page.path), '']),

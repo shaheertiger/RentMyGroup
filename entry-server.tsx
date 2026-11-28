@@ -8,7 +8,7 @@ import { Footer } from './components/Footer.tsx';
 import { PseoPage } from './components/pseo/PseoPage.tsx';
 import { BlogPost } from './components/BlogPost.tsx';
 import { BlogIndex } from './components/BlogIndex.tsx';
-import { getPseoPage, allPseoPaths, pseoJsonLd, pseoToMarkdown, isIndexable } from './pseo/routes.ts';
+import { getPseoPage, allPseoPaths, pseoJsonLd, pseoToMarkdown, isIndexable, breadcrumbLd } from './pseo/routes.ts';
 import { blogPosts, BlogPostData, BlogSectionType } from './blog/posts.ts';
 import { SITE_ORIGIN } from './pseo/types.ts';
 
@@ -81,6 +81,10 @@ export function render(path: string): RenderedPage | null {
     const description = 'Strategies, pricing guides, and tools for Facebook and WhatsApp group owners. Learn how to earn from sponsorships and reach niche audiences through community advertising.';
     return {
       path, title, description, section: 'Blog', indexable: true, lastmod: '2026-11-19',
+      jsonLd: { '@context': 'https://schema.org', '@graph': [
+        breadcrumbLd([{ label: 'Home', path: '/' }, { label: 'Blog', path: '/blog' }]),
+        { '@type': 'CollectionPage', '@id': `${SITE_ORIGIN}/blog#page`, url: `${SITE_ORIGIN}/blog`, name: 'Rent My Group Blog', description, inLanguage: 'en' },
+      ] },
       html: shell(path, <BlogIndex onOpenModal={noop} onNavigate={noop} />),
       markdown: [`# Rent My Group Blog`, '', description, '', ...blogPosts.map((p) => `- [${p.title}](${SITE_ORIGIN}/blog/${p.slug}): ${p.excerpt}`), ''].join('\n'),
     };
@@ -91,6 +95,15 @@ export function render(path: string): RenderedPage | null {
     return {
       path, title: post.metaTitle, description: post.metaDescription, section: 'Blog', indexable: true,
       lastmod: BLOG_UPDATED[post.slug] ?? BLOG_PUBLISHED,
+      jsonLd: { '@context': 'https://schema.org', '@graph': [
+        breadcrumbLd([{ label: 'Home', path: '/' }, { label: 'Blog', path: '/blog' }, { label: post.title, path }]),
+        {
+          '@type': 'Article', '@id': `${SITE_ORIGIN}${path}#page`, url: `${SITE_ORIGIN}${path}`, headline: post.title, description: post.metaDescription,
+          datePublished: BLOG_PUBLISHED, dateModified: BLOG_UPDATED[post.slug] ?? BLOG_PUBLISHED, inLanguage: 'en',
+          author: { '@type': 'Organization', name: 'Rent My Group', url: `${SITE_ORIGIN}/` },
+          publisher: { '@type': 'Organization', name: 'Rent My Group', url: `${SITE_ORIGIN}/` },
+        },
+      ] },
       html: shell(path, <BlogPost slug={post.slug} onOpenModal={noop} onNavigate={noop} />),
       markdown: blogPostMd(post),
     };

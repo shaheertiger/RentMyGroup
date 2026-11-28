@@ -116,7 +116,7 @@ const groupDescription: PseoPageData = {
     { type: 'h2', content: 'What does "group description" mean?' },
     { type: 'p', content: 'On WhatsApp, Facebook, Telegram, and most other apps, every group has a name and a description. The name says what the group is called. The description explains its purpose, who should be in it, and the basic rules. A good description saves admins from answering the same questions and keeps the wrong people out.' },
     { type: 'table', headers: ['Platform', 'Where the description appears', 'Good to know'], rows: [
-      ['WhatsApp', 'Group info, under the group name', 'Up to 2,048 characters, but only the first lines show before "Read more"'],
+      ['WhatsApp', 'Group info, under the group name', 'WhatsApp does not publish a limit; only the first lines show before "Read more"'],
       ['Facebook', 'The About section of the group', 'Shown to people deciding whether to join, so lead with who it is for'],
       ['Telegram', 'Group or channel info', 'Short: Telegram keeps descriptions to a couple of lines'],
       ['Discord', 'The welcome screen and a #rules or #welcome channel', 'Servers rarely use one block of text; split purpose and rules into channels'],
@@ -196,7 +196,7 @@ const groupDescription: PseoPageData = {
     { q: 'What is a group description?', a: 'A group description is the text under a group\'s name that explains what the group is for, who should join, and the basic rules. On WhatsApp it appears in Group info; on Facebook it appears in the About section.' },
     { q: 'What should I write in a group description?', a: 'Write the group\'s purpose, who it is for, what members can share, the most important rule, and who to contact. One to five short lines is enough for most groups.' },
     { q: 'What is a good short group description?', a: 'Something like "Family news, photos, and plans. Family only, no forwards." It states the purpose and the main rule in one line, which is all most people read.' },
-    { q: 'How long can a WhatsApp group description be?', a: 'Up to 2,048 characters. Only the first lines show before "Read more", so put the purpose first.' },
+    { q: 'How long can a WhatsApp group description be?', a: 'WhatsApp\'s [Help Center](https://faq.whatsapp.com/493270532852273) does not publish a limit for descriptions (it gives 100 characters for the group name). Only the first lines show before "Read more", so put the purpose first.' },
     { q: 'Who can change the group description?', a: 'On WhatsApp, admins decide: in Group settings, "Edit group settings" controls whether all members or only admins can change the name, icon, and description. On Facebook, only admins and moderators can change it.' },
   ],
   related: [

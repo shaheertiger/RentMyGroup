@@ -110,13 +110,13 @@ function rulesTemplates(n: Niche, p: Platform): { label: string; text: string; n
   if (p === 'facebook') {
     return [
       {
+        label: 'Short version (5 rules)',
+        text: short.map(([t, d], i) => `${i + 1}. ${t}: ${d}`).join('\n'),
+      },
+      {
         label: 'Full rule set (ready for the Rules section)',
         text: full.map(([t, d], i) => `${i + 1}. ${t}\n${d}`).join('\n\n'),
         note: 'Facebook groups have a Rules section that takes a title and a description per rule. Paste each rule in separately.',
-      },
-      {
-        label: 'Short version (5 rules)',
-        text: short.map(([t, d], i) => `${i + 1}. ${t}: ${d}`).join('\n'),
       },
       {
         label: 'Pinned announcement',
@@ -126,13 +126,13 @@ function rulesTemplates(n: Niche, p: Platform): { label: string; text: string; n
   }
   return [
     {
+      label: 'Short rules for the group description',
+      text: `📜 *Rules*\n${short.map(([t], i) => `${i + 1}. ${t}`).join('\n')}`,
+    },
+    {
       label: 'Full rules message (pin it)',
       text: `*${n.emoji} [Group Name] Rules*\n\n${full.map(([t, d], i) => `*${i + 1}. ${t}*\n${d}`).join('\n\n')}\n\nBreaking the rules = a warning, then removal.`,
       note: 'Pin this message so new members see it. You can also paste the short version into the group description.',
-    },
-    {
-      label: 'Short rules for the group description',
-      text: `📜 *Rules*\n${short.map(([t], i) => `${i + 1}. ${t}`).join('\n')}`,
     },
     {
       label: 'Gentle reminder (send when the chat drifts)',
@@ -314,7 +314,7 @@ const STEPS: Record<Platform, Record<TemplateType, { android: string[]; iphone: 
 // Platform limits, each stated only as far as the platform's own help page states it.
 const LIMITS: Record<Platform, Record<TemplateType, string>> = {
   whatsapp: {
-    description: "WhatsApp's [Help Center](https://faq.whatsapp.com/493270532852273) does not publish a character limit for group descriptions, and only the first lines show before \"Read more\", so put the purpose first. The group name can be up to 100 characters and a group can have up to 1,024 members ([WhatsApp Help Center](https://faq.whatsapp.com/3242937609289432)).",
+    description: "WhatsApp's [Help Center](https://faq.whatsapp.com/493270532852273) does not publish a character limit for group descriptions, and only the first lines show before \"Read more\", so put the purpose first. Each template shows its character count. The group name can be up to 100 characters and a group can have up to 1,024 members ([WhatsApp Help Center](https://faq.whatsapp.com/3242937609289432)).",
     rules: "WhatsApp has no separate rules field, so groups pin a rules message. You can [pin up to four messages](https://faq.whatsapp.com/294619079641794) for 24 hours, 7 days or always, and admins decide whether members can pin. WhatsApp does not publish a message length limit for the app, but rules people actually read fit on one phone screen.",
     'welcome-message': "WhatsApp does not publish a message length limit for the app. A welcome that fits on one phone screen gets read; long ones get skipped. Groups hold up to 1,024 members ([WhatsApp Help Center](https://faq.whatsapp.com/3242937609289432)), so in busy groups send one welcome a day for everyone who joined.",
   },
@@ -411,10 +411,13 @@ const nicheLinks = (p: Platform, t: TemplateType, exclude?: string): PseoBlock[]
 
 const typeNoun = (t: TemplateType) => (t === 'rules' ? 'rules' : TYPE_LABEL[t].toLowerCase());
 
-const examplesBlocks = (heading: string, templates: { label: string; text: string; note?: string }[]): PseoBlock[] => [
+const examplesBlocks = (heading: string, templates: { label: string; text: string; note?: string }[]): PseoBlock[] => templates.length ? [
   { type: 'h2', content: heading },
   ...templates.map((x) => ({ type: 'copy' as const, label: x.label, text: x.text, note: x.note })),
-];
+] : [];
+
+/** Mobile-first top of a template page: the lead template, then the next two, then everything else. */
+const splitTop = <T,>(templates: T[]) => ({ best: templates[0], top: templates.slice(1, 3), rest: templates.slice(3) });
 
 function buildHub(p: Platform, t: TemplateType): PseoPageData {
   const P = PLATFORM_LABEL[p];
@@ -432,7 +435,7 @@ function buildHub(p: Platform, t: TemplateType): PseoPageData {
     sponsors: ['relevant brands', 'local businesses', 'online services'],
   };
   const templates = generators[t](generic, p);
-  const [best, ...rest] = templates;
+  const { best, top, rest } = splitTop(templates);
   const total = templates.length;
   const h1 = `${P} Group ${t === 'rules' ? 'Rules' : TYPE_LABEL_PLURAL[t]}: Templates and Examples`;
   const head: PseoBlock[] = [
@@ -467,8 +470,10 @@ function buildHub(p: Platform, t: TemplateType): PseoPageData {
     h1,
     metaTitle: `${P} Group ${t === 'rules' ? 'Rules' : T}: ${total} Templates + ${niches.length} Niche Examples to Copy (2026)`,
     metaDescription: `Copy-paste ${P} group ${typeNoun(t)} templates and examples for ${niches.length} niches, the platform's limits, and how to add it on Android and iPhone.`,
-    intro: `Above is the template most groups can use as it is. Below are ${rest.length} more styles, ${P}'s limits, how to add it on Android and iPhone, and versions for ${niches.length} niches.`,
+    answer: `Copy a ${P} group ${typeNoun(t)} below: tap Copy, replace the [brackets] and paste it into your group.`,
+    intro: `The templates above work for most groups as they are. Below are ${rest.length ? `${rest.length} more styles, ` : ''}${P}'s limits, how to add it on Android and iPhone, and versions for ${niches.length} niches.`,
     lead: { label: `Best pick: ${best.label}`, text: best.text, note: best.note },
+    top,
     breadcrumbs: [
       { label: 'Home', path: '/' },
       { label: 'Templates', path: '/templates' },
@@ -490,7 +495,7 @@ function buildNichePage(p: Platform, t: TemplateType, n: Niche): PseoPageData {
   const T = TYPE_LABEL[t];
   const noun = typeNoun(t);
   const templates = generators[t](n, p);
-  const [best, ...rest] = templates;
+  const { best, top, rest } = splitTop(templates);
   const sameCategory = niches.filter((x) => x.category === n.category && x.slug !== n.slug).slice(0, 6);
   const head: PseoBlock[] = [
     { type: 'h2', content: `${P} group ${noun} character limit` },
@@ -542,8 +547,10 @@ function buildNichePage(p: Platform, t: TemplateType, n: Niche): PseoPageData {
     h1: `${n.name} ${P} Group ${T}: ${templates.length} Copy-Paste Templates`,
     metaTitle: `${n.name} ${P} Group ${T}: ${templates.length} Examples to Copy & Paste (2026)`,
     metaDescription: `${templates.length} ready-to-use ${P} group ${noun} examples for ${n.name.toLowerCase()} groups, written for ${n.members} who ${n.purpose}. Copy in one tap.`,
-    intro: `The ${noun} above works for most ${n.name.toLowerCase()} groups as it is: copy it, replace the [brackets], and paste it into your group. Below are ${rest.length} more styles and how to add it on Android and iPhone.`,
+    answer: `Pick a ${n.name.toLowerCase()} group ${noun} below, tap Copy, replace the [brackets] and paste it into ${P}.`,
+    intro: `These work for most ${n.name.toLowerCase()} groups as they are. Below are ${rest.length ? `${rest.length} more styles, ` : ''}${P}'s limits and how to add it on Android and iPhone.`,
     lead: { label: `Best pick: ${best.label}`, text: best.text, note: best.note },
+    top,
     breadcrumbs: [
       { label: 'Home', path: '/' },
       { label: 'Templates', path: '/templates' },

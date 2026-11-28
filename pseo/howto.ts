@@ -515,15 +515,15 @@ const guides: HowTo[] = [
   {
     platform: 'whatsapp', slug: 'limit',
     h1: 'WhatsApp Group Limit: How Many Members Can a Group Have?',
-    metaTitle: 'WhatsApp Group Limit 2026: Members, Name & Description Length',
+    metaTitle: 'WhatsApp Group Limit 2026: Members, Name Length and Pinned Messages',
     desc: 'WhatsApp group limits: maximum members, group name and description length, pinned messages, and what to use for bigger audiences.',
-    answer: 'A WhatsApp group can have up to 1,024 members. Group names can be up to 100 characters and descriptions up to 2,048 characters. For larger audiences, use a Community (which groups several groups) or a Channel.',
+    answer: 'A WhatsApp group can have up to 1,024 members. Group names can be up to 100 characters ([WhatsApp Help Center](https://faq.whatsapp.com/3242937609289432)); WhatsApp does not publish a limit for descriptions. For larger audiences, use a Community (which groups several groups) or a Channel.',
     steps: [],
     notes: [
       'Members per group: 1,024.',
       'Group name: up to 100 characters.',
-      'Group description: up to 2,048 characters.',
-      'Pinned messages: up to 3 per chat.',
+      'Group description: WhatsApp\'s Help Center does not publish a limit. Only the first lines show before "Read more".',
+      'Pinned messages: up to 4 per chat, for 24 hours, 7 days or always ([WhatsApp Help Center](https://faq.whatsapp.com/294619079641794)).',
       'Bigger audiences: Communities link multiple groups under an announcement group; Channels are one-way broadcasts with no member cap.',
     ],
     faq: [
@@ -683,13 +683,13 @@ const guides: HowTo[] = [
     h1: 'How to Add or Change a WhatsApp Group Description',
     metaTitle: 'How to Change a WhatsApp Group Description (Limit + Templates)',
     desc: 'How to add or edit a WhatsApp group description, the character limit, who can change it, and templates to copy.',
-    answer: 'Open the group, tap the group name, tap the description (or "Add group description"), type it, and save. Descriptions can be up to 2,048 characters, but only the first lines show before "Read more".',
+    answer: 'Open the group, tap the group name, tap the description (or "Add group description"), type it, and save. WhatsApp does not publish a description limit, and only the first lines show before "Read more", so put the purpose first.',
     steps: [
       ['Edit the description', [WA_INFO, 'Tap "Add group description" or the existing description.', 'Edit the text and tap Save / OK.']],
     ],
     notes: ['If "Edit group settings" is set to admins only, only admins can change it.', 'Use *asterisks* for bold and line breaks for sections.'],
     faq: [
-      ['What is the WhatsApp group description character limit?', 'Up to 2,048 characters.'],
+      ['What is the WhatsApp group description character limit?', 'WhatsApp\'s Help Center does not publish one (it lists 100 characters for the group name). Only the first lines show before "Read more", so put the purpose first.'],
     ],
     links: [{ label: 'WhatsApp group description templates for 50+ niches', path: hubPath('whatsapp', 'description') }],
   },
