@@ -23,6 +23,8 @@ interface HowTo {
   callout?: string;
   faq: [string, string][];
   links?: PseoLink[];
+  /** Hand-written sections rendered right after the steps (tables, H2s worded as searches). */
+  extraBlocks?: PseoBlock[];
   updated?: string; // defaults to PSEO_UPDATED
 }
 
@@ -930,54 +932,123 @@ const guides: HowTo[] = [
     links: [{ label: 'Discord invite links', path: T('discord', 'link') }],
   },
   {
+    // Step 3 (2026-11-28): 1,074 impressions at #16.3, 2 clicks (Search Console, Nov 1-28).
+    // Queries: "discord link", "discord invite link", "how to get a discord server link", "discord join link",
+    // "discord server invite link", "how to join a discord server with a link", "discord url".
+    // Facts from Discord's support pages (cited inline): 7-day default expiry and the Never option (Invites 101),
+    // vanity URL = Level 3 Server Boost, 25 characters, lost 30 days after boosts drop (Custom Invite Link),
+    // Level 3 = 14 boosts (Audio Bitrate FAQ), invalid-invite causes (Invalid Invite Links, Pause Invites FAQ).
     platform: 'discord', slug: 'link',
-    h1: 'Discord Invite Links: How to Create One and Find Servers to Join',
-    metaTitle: 'How to Create a Discord Invite Link and Find Servers to Join',
-    desc: 'How to create a Discord server invite link, set it to never expire, and find Discord servers and groups to join.',
-    answer: 'Right-click the server (or tap its name on mobile) and choose "Invite People". Copy the link, or click "Edit invite link" to set the expiry to Never and limit uses. To find servers, use Discover in Discord or links shared by communities you trust.',
+    h1: 'How to Get a Discord Server Invite Link',
+    metaTitle: 'How to Get a Discord Server Link (Invite Link in 3 Steps)',
+    desc: 'How to get a Discord server link: create an invite link on desktop, iPhone, Android or the web, make it never expire, join a server with a link, and fix invalid or expired invites.',
+    answer: 'Open the server, tap the server name, tap Invite, then copy the link. The link looks like discord.gg/AbC123 and anyone who has it can join until it expires (7 days by default).',
     steps: [
-      ['Create an invite link', ['Right-click the server icon (desktop) or tap the server name (mobile).', 'Choose "Invite People".', 'Copy the link or tap "Edit invite link" to change expiry and max uses.']],
-      ['Find servers to join', ['Click the compass icon (Discover) in the server list.', 'Search by topic or browse categories.', 'Open a server and click Join.']],
+      ['Desktop app (Windows and Mac)', [
+        'Open the server and click its name at the top of the channel list (or right-click the server icon).',
+        'Click "Invite People".',
+        'Click Copy next to the link, then paste it wherever you want to share it.',
+      ]],
+      ['iPhone and Android', [
+        'Open the server in the Discord app and tap its name at the top of the channel list.',
+        'Tap Invite.',
+        'Tap Copy Link, or tap a contact or app to share it directly.',
+      ]],
+      ['Web (discord.com in a browser)', [
+        'Go to discord.com/app, log in and open the server, then click its name at the top of the channel list.',
+        'Click "Invite People".',
+        'Click Copy next to the link.',
+      ]],
     ],
-    notes: [
-      'Invite links look like discord.gg/AbC123 or discord.com/invite/AbC123. Both work the same way.',
-      'New invites expire after 7 days by default. Set "Expire after" to Never for a link you can post on a website or social profile.',
-      'You need the Create Invite permission to make a link. If "Invite People" is missing, ask a server admin.',
-      'See and revoke every active invite in Server Settings, then Invites. Revoking a link does not remove people who already joined.',
-      'A custom link like discord.gg/yourname is a vanity URL, a Level 3 boost perk. See the custom invite link guide below.',
+    extraBlocks: [
+      { type: 'p', content: 'Discord changes menu labels between app versions, so yours may say "Invite", "Invite People" or show a person-plus icon. If there is no invite option at all, you do not have the Create Invite permission: ask a server admin for a link.' },
+      { type: 'h2', content: 'Discord invite link types' },
+      { type: 'table', headers: ['Link type', 'How it looks', 'Expires?', 'Who can use it'], rows: [
+        ['Default invite', 'discord.gg/AbC123x', 'Yes, after 7 days by default', 'Anyone with the link, until it expires or hits its use limit'],
+        ['Never-expiring invite', 'discord.gg/Qr8TzLm (random code)', 'No. Set "Expire After" to Never when you create it', 'Anyone with the link, until an admin deletes it'],
+        ['Vanity URL (custom invite link)', 'discord.gg/yourname', 'No, while the server keeps Level 3 Server Boost (14 boosts)', 'Anyone; only servers at Level 3 can set one, in Server Settings > Boost Perks'],
+      ], caption: 'Sources: Discord Support, Invites 101 and Custom Invite Link; Level 3 = 14 boosts per the Audio Bitrate FAQ.' },
+      { type: 'p', content: 'Discord\'s [Custom Invite Link](https://support.discord.com/hc/en-us/articles/115001542132-Custom-Invite-Link) article says a vanity URL is available to servers at Level 3 Server Boost, can be up to 25 characters (letters, numbers and dashes), and is lost 30 days after the server no longer has the boosts to keep it. Expiry and use limits for normal invites are explained in [Invites 101](https://support.discord.com/hc/en-us/articles/208866998-Invites-101). More: [how to get a custom Discord invite link](/how-to/discord/custom-invite-link).' },
+
+      { type: 'h2', content: 'How to Join a Discord Server With a Link' },
+      { type: 'h3', content: 'On a computer' },
+      { type: 'ol', items: [
+        'Click the invite link. It opens Discord in the app or in your browser.',
+        'Click "Accept Invite" (log in or create an account if asked).',
+        'Or: in Discord, click "+" (Add a Server) at the bottom of the server list, choose "Join a Server", paste the link and click "Join Server".',
+      ] },
+      { type: 'h3', content: 'On iPhone or Android' },
+      { type: 'ol', items: [
+        'Tap the invite link. If Discord is installed it opens the app.',
+        'Tap "Accept Invite" or Join.',
+        'Or: tap "+" in the server list, choose "Join a Server", paste the link and tap "Join Server".',
+      ] },
+      { type: 'p', content: 'Only open invite links from people and places you trust. Fake "free Nitro" and giveaway invites are a common way to steal Discord accounts. To find new servers inside Discord, use the Discover (compass) icon.' },
+
+      { type: 'h2', content: 'Why Is My Discord Invite Link Invalid or Expired?' },
+      { type: 'table', headers: ['Problem', 'Fix', 'Why it works'], rows: [
+        ['The invite expired', 'Ask for a new link, or ask an admin for one set to never expire', 'Invites expire after 7 days unless they were made with "Never"'],
+        ['A typo or part of the link is missing', 'Copy the whole link again instead of typing it', 'The code at the end must match exactly; one wrong character makes it invalid'],
+        ['It reached its maximum uses', 'Ask for a new link with no use limit', 'An invite can be capped at a set number of uses'],
+        ['An admin deleted the invite', 'Ask for a new link', 'A deleted invite code cannot be brought back'],
+        ['You are banned from the server', 'Only the server\'s admins can lift a ban', 'A ban blocks joining through any invite'],
+        ['You are already in 100 servers', 'Leave a server you no longer use, then try again', 'Accounts can be in 100 servers (200 with Nitro)'],
+        ['The server has paused invites', 'Wait, or contact the server another way', 'Admins can pause invites; Discord then shows a paused notice'],
+      ], caption: 'Sources: Discord Support, Invalid Invite Links and Pause Invites FAQ.' },
+      { type: 'p', content: 'Discord\'s own checklist is in [Invalid Invite Links](https://support.discord.com/hc/en-us/articles/360001556852-Invalid-Invite-Links).' },
+
+      { type: 'h2', content: 'How to Make a Discord Invite Link That Never Expires' },
+      { type: 'ol', items: [
+        'Open the server, click the server name and choose "Invite People".',
+        'Click "Edit invite link" below the link.',
+        'Set "Expire After" to Never.',
+        'Set "Max Number of Uses" to No limit.',
+        'Click "Generate a New Link" and copy it.',
+      ] },
+      { type: 'p', content: 'The link works until an admin deletes it in Server Settings > Invites. That is the link to put on a website, a social profile or a WhatsApp group description.' },
+
+      { type: 'h2', content: 'What Does a Discord Server Link Look Like?' },
+      { type: 'p', content: 'A Discord server link is an invite link in one of two formats that do the same thing:' },
+      { type: 'ul', items: [
+        'discord.gg/AbC123x: the short form Discord gives you when you copy an invite.',
+        'discord.com/invite/AbC123x: the long form. Same code, same server.',
+        'discord.gg/yourname: a vanity URL, only for servers at Level 3 Server Boost.',
+      ] },
+      { type: 'p', content: 'The code after the slash is the invite. A link to discord.com/channels/… is not an invite: it only opens for people who are already in the server.' },
     ],
-    callout: 'Only click invite links from people and sites you trust. Fake "free Nitro" and giveaway invites are a common way to steal Discord accounts.',
+    callout: 'Server admins can see and delete every active invite in Server Settings > Invites. Deleting a link does not remove people who already joined.',
     faq: [
-      ['How do I make a Discord invite link that never expires?', 'In Invite People, click "Edit invite link", set "Expire after" to Never, and generate the link.'],
-      ['Why is my Discord invite link invalid?', 'The link expired (default is 7 days), reached its maximum number of uses, was revoked by an admin, or you are banned from the server. Ask for a new link.'],
-      ['Can I make a custom Discord invite link?', 'Yes, if the server has Level 3 boosts (14 boosts) or Partner or Verified status. That unlocks a vanity URL such as discord.gg/yourname. Otherwise, use a regular invite set to never expire.'],
-      ['How do I find my Discord server link?', 'Open the server, choose Invite People, and copy the link shown. Server admins can also see all existing links in Server Settings, then Invites.'],
+      ['How do I get my Discord server link?', 'Open the server, tap or click the server name, choose Invite (or "Invite People") and copy the link. On a computer you can also right-click the server icon.'],
+      ['How do I make a Discord invite link that never expires?', 'In "Invite People", click "Edit invite link", set "Expire After" to Never and "Max Number of Uses" to No limit, then generate the link.'],
+      ['Why is my Discord invite link invalid?', 'It expired, reached its use limit, was deleted or mistyped, invites are paused, you are banned, or you are already in 100 servers (200 with Nitro). Ask the server for a new link.'],
+      ['Can I make a custom Discord invite link?', 'Only if the server is at Level 3 Server Boost (14 boosts). It is set in Server Settings > Boost Perks and can be up to 25 characters. Otherwise use a regular invite set to never expire.'],
+      ['How do I join a Discord server with a link?', 'Click or tap the link and choose "Accept Invite". Or in Discord, tap "+" > "Join a Server", paste the link and tap "Join Server".'],
     ],
     links: [{ label: 'How to get a custom Discord invite link (vanity URL)', path: T('discord', 'custom-invite-link') }, { label: 'How to create a Discord server', path: T('discord', 'create') }, { label: 'How to leave a Discord server', path: T('discord', 'leave') }],
-    updated: '2026-11-19',
+    updated: '2026-11-28',
   },
   {
     platform: 'discord', slug: 'custom-invite-link',
     h1: 'How to Get a Custom Discord Invite Link (Vanity URL)',
     metaTitle: 'Custom Discord Invite Link: Vanity URL and Permanent Invites (2026)',
     desc: 'How to get a custom Discord invite link like discord.gg/yourname, what it costs in server boosts, and how to make a permanent invite link without boosts.',
-    answer: 'A custom Discord invite link (a vanity URL like discord.gg/yourname) is a Level 3 server perk: the server needs 14 active boosts, or Partner or Verified status. Without that, the closest option is a regular invite set to never expire with no use limit, which keeps working until you revoke it.',
+    answer: 'A custom Discord invite link (a vanity URL like discord.gg/yourname) is a Level 3 Server Boost perk: the server needs 14 boosts. Without that, the closest option is a regular invite set to never expire with no use limit, which keeps working until you delete it.',
     table: {
       heading: 'Vanity URL vs permanent invite',
       headers: ['', 'Vanity URL', 'Permanent invite'],
       rows: [
         ['Looks like', 'discord.gg/yourname', 'discord.gg/AbC123x (random)'],
-        ['Requirement', 'Level 3 boosts (14 boosts), or Partner or Verified', 'Create Invite permission'],
+        ['Requirement', 'Level 3 Server Boost (14 boosts)', 'Create Invite permission'],
         ['Cost', 'Paid boosts from members or the owner', 'Free'],
-        ['Expires', 'Never, while the server keeps Level 3', 'Never, if set to Never'],
+        ['Expires', 'Lost 30 days after the server drops below the boosts it needs', 'Never, if set to Never'],
         ['Easy to remember', 'Yes', 'No'],
       ],
     },
     steps: [
       ['Set a vanity URL (Level 3 servers)', [
-        'Open the server menu and go to Server Settings.',
-        'Look for "Vanity URL" (sometimes shown as Custom Invite Link). It only appears once the server has Level 3 or Partner or Verified status.',
-        'Type the name you want, using letters, numbers, and dashes. It has to be unique across Discord.',
+        'Open the server menu and go to Server Settings, then Boost Perks.',
+        'Find Custom Invite Link. It only appears once the server has reached Level 3 Server Boost.',
+        'Type the name you want: up to 25 characters, using letters, numbers and dashes. It has to be unique across Discord.',
         'Save. Share discord.gg/yourname anywhere.',
       ]],
       ['Make a permanent invite (any server)', [
@@ -988,19 +1059,19 @@ const guides: HowTo[] = [
       ]],
     ],
     notes: [
-      'If boosts drop below Level 3, the vanity URL stops working until the server gets back to Level 3. Keep a permanent invite as a backup.',
-      'Server boost levels: Level 1 at 2 boosts, Level 2 at 7 boosts, Level 3 at 14 boosts.',
+      'Discord\'s [Custom Invite Link](https://support.discord.com/hc/en-us/articles/115001542132-Custom-Invite-Link) article says the server loses the link 30 days after it no longer has the boosts to keep it. Keep a permanent invite as a backup.',
+      'Server Boost levels: Level 1 at 2 boosts, Level 2 at 7 boosts, Level 3 at 14 boosts ([Discord Support](https://support.discord.com/hc/en-us/articles/11635925354775-Audio-Bitrate-FAQ)).',
       'Point a short link or your own domain (for example yoursite.com/discord) at your permanent invite if you want something memorable without boosts. It is a redirect, not an official Discord vanity URL.',
       'Turn on "Grant temporary membership" only for events: it removes people who leave without being given a role.',
     ],
     faq: [
-      ['How many boosts do you need for a custom Discord invite link?', '14 boosts, which unlocks server Level 3 and the vanity URL. Partner and Verified servers can also set one.'],
-      ['Can I get a custom Discord link for free?', 'Not an official one, unless your server is Partnered or Verified. The free alternative is a permanent invite, optionally behind your own short link or domain.'],
-      ['What happens to my vanity URL if I lose boosts?', 'It stops working while the server is below Level 3, and the name can be taken by another server in the meantime. Share a permanent invite as a fallback.'],
-      ['Can I change my Discord vanity URL?', 'Yes. Admins with Manage Server permission can change it in Server Settings while the server is Level 3. The old name stops working straight away.'],
+      ['How many boosts do you need for a custom Discord invite link?', '14 boosts, which is Level 3 Server Boost, the level that unlocks the custom invite link.'],
+      ['Can I get a custom Discord link for free?', 'Not an official one. The free alternative is a permanent invite, optionally behind your own short link or domain.'],
+      ['What happens to my vanity URL if I lose boosts?', 'Discord\'s support article says you lose the custom invite link 30 days after the server no longer has the boosts to keep it. Share a permanent invite as a fallback.'],
+      ['Can I change my Discord vanity URL?', 'Yes, in Server Settings > Boost Perks while the server is at Level 3. Share the new link everywhere, because the old one stops pointing to your server.'],
     ],
-    links: [{ label: 'Discord invite links: how to create one', path: T('discord', 'link') }, { label: 'How to create a Discord server', path: T('discord', 'create') }],
-    updated: '2026-11-19',
+    links: [{ label: 'How to get a Discord server invite link', path: T('discord', 'link') }, { label: 'How to create a Discord server', path: T('discord', 'create') }],
+    updated: '2026-11-28',
   },
 ];
 
@@ -1015,6 +1086,7 @@ function buildHowTo(g: HowTo): PseoPageData {
   const blocks: PseoBlock[] = [];
   if (g.table) blocks.push({ type: 'h2', content: g.table.heading }, { type: 'table', headers: g.table.headers, rows: g.table.rows });
   for (const [heading, items] of g.steps) blocks.push({ type: 'h2', content: heading }, { type: 'ol', items });
+  if (g.extraBlocks) blocks.push(...g.extraBlocks);
   if (g.notes?.length) blocks.push({ type: 'h2', content: g.steps.length ? 'Good to know' : `${P} group limits at a glance` }, { type: 'ul', items: g.notes });
   if (g.callout) blocks.push({ type: 'callout', content: g.callout });
   blocks.push({ type: 'callout', content: `${P} updates its apps often. If a menu label is slightly different on your phone, look for the closest match. Last checked ${new Date((g.updated ?? PSEO_UPDATED) + 'T00:00:00Z').toLocaleDateString('en-US', { month: 'long', year: 'numeric', timeZone: 'UTC' })}.` });

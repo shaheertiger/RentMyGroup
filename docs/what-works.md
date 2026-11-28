@@ -1,0 +1,51 @@
+# What works: the scoreboard
+
+Updated every Monday from the Search Console export in `data/gsc/`. Each change below is judged 14 days after it is deployed.
+
+## Scoreboard by page type (Search Console, Nov 1–28, 2026: the baseline)
+
+| Page type | Pages | Impressions | Clicks | Position | Impressions per page | Verdict |
+| --- | --- | --- | --- | --- | --- | --- |
+| WhatsApp description (parent) | 1 | 1,000 | 10 | #7.0 | 1,000 | DOUBLE DOWN |
+| WhatsApp welcome / audience | 27 | ~1,000 | 16 | #7.5 | 37 | DOUBLE DOWN |
+| WhatsApp description / audience | 26 | ~490 | 12 | #5.8 | 19 | DOUBLE DOWN |
+| WhatsApp rules / audience | 9 | ~110 | 4 | #5.0 | 12 | DOUBLE DOWN |
+| WhatsApp rules (parent) | 1 | 8 | 0 | #7.6 | 8 | HOLD (reworded, Step 2) |
+| Discord link how-to | 1 | 1,074 | 2 | #16.3 | 1,074 | HOLD (rewritten, Step 3) |
+| Facebook how-to | 6 | ~280 | 1 | #8.2 | 46 | HOLD |
+| Blog | 9 | ~110 | 5 | #11.7 | 12 | HOLD |
+| Facebook audience pages (welcome/description/rules) | 43 | ~90 | 2 | #14–15 | ~2 | HOLD (frozen: no adds, no deletes) |
+| Facebook welcome (parent) | 1 | 203 | 1 | #31 | 203 | HOLD |
+| Group description (parent) | 1 | 105 | 0 | #5.3 | 105 | HOLD (reworded, Step 2) |
+| WhatsApp introduction (parent) | 1 | 70 | 0 | #7.4 | 70 | HOLD (reworded, Step 2) |
+
+Totals for Nov 1–28: 4,808 impressions and 56 clicks across 142 pages. Impressions per day rose from 5 to 524 (Nov 27). Mobile: #6.9, 43 clicks. Desktop: #21, 13 clicks. Rows marked ~ are pages × impressions per page, as given in the brief.
+
+**Stop rule:** a new page type whose first 10 pages have 0 impressions after 21 days is stopped and reported.
+
+## Change log
+
+Baselines are Search Console, Nov 1–28. "n/a" means the page was not broken out in the export. `{N}` in a title is the real count of copyable templates on the page, computed at build time. "N Rules" is the length of that page's rule list.
+
+### 2026-11-28: Step 2 (reword to Google's queries) and Step 3 (Discord)
+
+| Date | URL | Old title | New title | Impressions | Clicks | Position | Judge on |
+| --- | --- | --- | --- | --- | --- | --- | --- |
+| 2026-11-28 | /templates/whatsapp-group-description | WhatsApp Group Description Examples: 200+ to Copy & Paste (2026) | Group Description for WhatsApp: 14 Examples to Copy (Family, Church, Study) | 1,000 | 10 | #7.0 | deploy + 14 days |
+| 2026-11-28 | /templates/whatsapp-group-description/family | Family Group Description for WhatsApp: 20+ Examples to Copy (2026) | Family Group Description for WhatsApp: 28 Examples to Copy | 275 | 3 | #6.3 | deploy + 14 days |
+| 2026-11-28 | /templates/whatsapp-group-welcome-message/family | (unchanged) Family WhatsApp Group Welcome Message: 20+ Examples to Copy (2026) | (unchanged): added H2 "Welcome to the Family Group: Messages to Send" + 5 templates | 304 | 3 | #6.7 | deploy + 14 days |
+| 2026-11-28 | /templates/whatsapp-group-rules/study-group | Study Group WhatsApp Group Rules: 4 Examples to Copy & Paste (2026) | WhatsApp Study Group Rules: 10 Rules to Copy (Short List) | n/a ("whatsapp study group rules": 9, #7.8) | n/a | n/a | deploy + 14 days |
+| 2026-11-28 | /templates/group-description | Group Description: What It Is + 30 Examples to Copy (2026) | Group Description Examples: 33 Ideas for WhatsApp, Facebook and Telegram | 105 | 0 | #5.3 | deploy + 14 days |
+| 2026-11-28 | /templates/whatsapp-group-introduction-message | WhatsApp Group Introduction Message: 25 Samples (Self, Admin, Business) | WhatsApp Group Introduction Message: 25 Examples (Admin, Self-Intro, New Member) | 70 | 0 | #7.4 | deploy + 14 days |
+| 2026-11-28 | /templates/whatsapp-group-rules | WhatsApp Group Rules: 4 Templates + 56 Niche Examples to Copy (2026) | WhatsApp Group Rules and Regulations: 20 Rules to Copy (Chat, Class, Study) | 8 | 0 | #7.6 | deploy + 14 days |
+| 2026-11-28 | /how-to/discord/link | How to Create a Discord Invite Link and Find Servers to Join | How to Get a Discord Server Link (Invite Link in 3 Steps) | 1,074 | 2 | #16.3 | deploy + 14 days |
+
+**Not retitled** (they rank #1–4): WhatsApp welcome/church (#4.1), description/church (#4.2), rules/family (#3.9), description/jobs (#3.7), description/teachers (#3.3), welcome/islamic (#3.2).
+
+**What else changed on these pages:**
+- **Description parent:** new H1 and first sentence ("A group description in WhatsApp is…"), an audience grid linking all 56 description pages near the top, an H2 "Best Group Description for WhatsApp (Short and Long)" with 9 new templates, and an H2 "How to Add a Group Description on WhatsApp".
+- **Family description:** the first line uses the title wording, and the 9 one-line ideas are now copy cards.
+- **Rules parent:** new H1 and first sentence, the 6 H2s from the brief, an audience grid linking all 56 rules pages, and pinning steps for Android and iPhone.
+- **Group description:** the answer comes first, then the platform links, 3 Telegram examples, and the one-liners as copy cards.
+- **Introduction:** H2s "Introduction in a WhatsApp Group: Examples" and "How to Introduce Yourself in a WhatsApp Group Chat".
+- **Discord link:** answer-first, 3-step lists for desktop, phone and web, a link-type table, a troubleshooting table, and the 4 H2s from the brief, with facts cited to Discord's support pages. The custom-invite-link page dropped an unverified "Partner/Verified" claim and now uses Discord's 30-day rule.

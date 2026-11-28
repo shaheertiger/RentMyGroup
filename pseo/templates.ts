@@ -351,8 +351,14 @@ const MONETIZE_ANCHOR: Record<Platform, string> = {
 
 // ─── Page builders ───────────────────────────────────────────────────────────
 
-const howToAdd = (p: Platform, t: TemplateType): PseoBlock[] => [
-  { type: 'h2', content: `How to add it to your ${PLATFORM_LABEL[p]} group` },
+/** Hub H2s worded as the search (Step 2). Niche pages keep the generic heading. */
+const HOW_TO_HEADING: Partial<Record<string, string>> = {
+  'whatsapp/description': 'How to Add a Group Description on WhatsApp',
+  'whatsapp/rules': 'How to Pin Rules in a WhatsApp Group',
+};
+
+const howToAdd = (p: Platform, t: TemplateType, heading?: string): PseoBlock[] => [
+  { type: 'h2', content: heading ?? `How to add it to your ${PLATFORM_LABEL[p]} group` },
   { type: 'h3', content: 'On Android' },
   { type: 'ol', items: STEPS[p][t].android },
   { type: 'h3', content: 'On iPhone' },
@@ -374,13 +380,21 @@ function applyOverride(page: PseoPageData, key: string, examplesEnd: number): Ps
   const o = PAGE_OVERRIDES[key];
   const faqCap = (f: PseoFaq[]) => f.slice(0, 5);
   if (!o) return { ...page, faq: faqCap(page.faq) };
-  const blocks = o.extraBlocks ? [...page.blocks.slice(0, examplesEnd), ...o.extraBlocks, ...page.blocks.slice(examplesEnd)] : page.blocks;
+  let head = page.blocks.slice(0, examplesEnd);
+  if (o.dropGeneratedExamples) {
+    const i = head.findIndex((b) => b.type === 'h2' && / more .* examples?$/.test(b.content));
+    if (i >= 0) head = head.slice(0, i).concat(head.slice(i + 1).filter((b) => b.type !== 'copy'));
+  }
+  const blocks = [...(o.topBlocks ?? []), ...head, ...(o.extraBlocks ?? []), ...page.blocks.slice(examplesEnd)];
   return {
     ...page,
     h1: o.h1 ?? page.h1,
-    metaTitle: o.metaTitle ? `${o.metaTitle}${/20\d\d/.test(o.metaTitle) ? '' : ' (2026)'}` : page.metaTitle,
+    metaTitle: o.metaTitle ? `${o.metaTitle}${/20\d\d|\{N\}/.test(o.metaTitle) || o.exactTitle ? '' : ' (2026)'}` : page.metaTitle,
     metaDescription: o.metaDescription ?? page.metaDescription,
     intro: o.intro ?? page.intro,
+    answer: o.answer ?? page.answer,
+    lead: o.lead ?? page.lead,
+    top: o.top ?? page.top,
     blocks,
     // Override FAQs target queries the page already ranks for, so they go first.
     faq: faqCap([...(o.extraFaq ?? []), ...page.faq]),
@@ -416,6 +430,8 @@ const examplesBlocks = (heading: string, templates: { label: string; text: strin
   ...templates.map((x) => ({ type: 'copy' as const, label: x.label, text: x.text, note: x.note })),
 ] : [];
 
+const moreHeading = (n: number, what: string) => (n === 1 ? `One more ${what} example` : `${n} more ${what} examples`);
+
 /** Mobile-first top of a template page: the lead template, then the next two, then everything else. */
 const splitTop = <T,>(templates: T[]) => ({ best: templates[0], top: templates.slice(1, 3), rest: templates.slice(3) });
 
@@ -438,19 +454,29 @@ function buildHub(p: Platform, t: TemplateType): PseoPageData {
   const { best, top, rest } = splitTop(templates);
   const total = templates.length;
   const h1 = `${P} Group ${t === 'rules' ? 'Rules' : TYPE_LABEL_PLURAL[t]}: Templates and Examples`;
+  // Step 2: the WhatsApp description and rules hubs link every audience page near the top.
+  const gridTop = p === 'whatsapp' && (t === 'description' || t === 'rules');
+  const audienceGrid: PseoBlock[] = gridTop ? [{
+    type: 'links', compact: true, heading: `${P} group ${typeNoun(t)} by audience`,
+    links: [...(RANKING_NICHES[`${p}/${t}`] ?? []).map(getNiche), ...niches.filter((n) => !(RANKING_NICHES[`${p}/${t}`] ?? []).includes(n.slug))]
+      .filter((n): n is Niche => !!n).map((n) => ({ label: `${n.emoji} ${n.name}`, path: nichePath(p, t, n.slug) })),
+  }] : [];
   const head: PseoBlock[] = [
+    ...audienceGrid,
     { type: 'h2', content: `${P} group ${typeNoun(t)} character limit` },
     { type: 'p', content: LIMITS[p][t] },
-    ...examplesBlocks(`${rest.length} more ${P} group ${typeNoun(t)} examples`, rest),
+    ...examplesBlocks(moreHeading(rest.length, `${P} group ${typeNoun(t)}`), rest),
   ];
   const blocks: PseoBlock[] = [
     ...head,
-    { type: 'h2', content: `How to write a good ${P} group ${typeNoun(t)}` },
+    { type: 'h2', content: t === 'rules' ? `How to write good ${P} group rules` : `How to write a good ${P} group ${typeNoun(t)}` },
     { type: 'ol', items: TIPS[p][t] },
-    ...howToAdd(p, t),
-    { type: 'h2', content: `${P} group ${typeNoun(t)} templates by niche`, id: 'by-niche' },
-    { type: 'p', content: `Pick your group's niche for a version written for it. The most searched niches are listed first.` },
-    ...nicheLinks(p, t),
+    ...howToAdd(p, t, HOW_TO_HEADING[`${p}/${t}`]),
+    ...(gridTop ? [] : [
+      { type: 'h2' as const, content: `${P} group ${typeNoun(t)} templates by niche`, id: 'by-niche' },
+      { type: 'p' as const, content: `Pick your group's niche for a version written for it. The most searched niches are listed first.` },
+      ...nicheLinks(p, t),
+    ]),
     ...incomeBlocks(p),
   ];
   const faq: PseoFaq[] = [
@@ -500,7 +526,7 @@ function buildNichePage(p: Platform, t: TemplateType, n: Niche): PseoPageData {
   const head: PseoBlock[] = [
     { type: 'h2', content: `${P} group ${noun} character limit` },
     { type: 'p', content: LIMITS[p][t] },
-    ...examplesBlocks(`${rest.length} more ${n.name.toLowerCase()} ${P} group ${noun} examples`, rest),
+    ...examplesBlocks(moreHeading(rest.length, `${n.name.toLowerCase()} ${P} group ${noun}`), rest),
   ];
   const blocks: PseoBlock[] = [...head, { type: 'h2', content: `What to include in a ${n.name.toLowerCase()} group ${noun}` }];
   if (t === 'rules') {

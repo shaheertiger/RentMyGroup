@@ -31,7 +31,8 @@ export type PseoBlock =
   | { type: 'callout'; content: string }
   | { type: 'table'; headers: string[]; rows: string[][]; caption?: string }
   | { type: 'copy'; label: string; text: string; note?: string }
-  | { type: 'links'; heading?: string; links: PseoLink[] }
+  // compact: a dense chip grid (audience grids near the top of a page).
+  | { type: 'links'; heading?: string; links: PseoLink[]; compact?: boolean }
   | { type: 'cta'; role: 'admin' | 'advertiser'; headline: string; body: string; buttonText: string }
   // Earnings (owner) or cost (advertiser) calculator. Rendered with default inputs at build time.
   | { type: 'calculator'; mode: 'owner' | 'advertiser'; platform?: Platform }

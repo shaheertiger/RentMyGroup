@@ -5,12 +5,25 @@
 //                                         ("whatsapp group description for business" 480 IN + 210 US)
 //   whatsapp/description (hub)           pos 10, 1.9% CTR
 // Keys are `${platform}/${type}` for hubs and `${platform}/${type}/${niche}` for niche pages.
-import { PseoBlock, PseoFaq, PseoLink } from './types.ts';
+import { PseoBlock, PseoCopy, PseoFaq, PseoLink } from './types.ts';
 import { WAVE4_OVERRIDES } from './overrides-wave4.ts';
+import { STEP2_OVERRIDES } from './overrides-step2.ts';
 
 export interface PageOverride {
+  /** `{N}` in h1 or metaTitle is replaced with the real number of copy-paste templates on the page; such titles are used exactly (no year added). */
   h1?: string;
   metaTitle?: string;
+  /** Use metaTitle exactly as written (no year added). */
+  exactTitle?: boolean;
+  /** One-line answer under the H1 (replaces the generated one). */
+  answer?: string;
+  /** Replace the generated top-of-page templates. */
+  lead?: PseoCopy;
+  top?: PseoCopy[];
+  /** Drop the generated "N more examples" section (the override supplies its own). */
+  dropGeneratedExamples?: boolean;
+  /** Inserted at the very start of the body, right after the intro (e.g. an audience grid). */
+  topBlocks?: PseoBlock[];
   metaDescription?: string;
   intro?: string;
   /** Inserted right after the generated copy-paste templates. */
@@ -168,5 +181,9 @@ const WAVE3_OVERRIDES: Record<string, PageOverride> = {
   },
 };
 
-/** Wave 3 (gaps) and wave 4 (double down on ranking pages) combined; wave 4 keys are new pages. */
-export const PAGE_OVERRIDES: Record<string, PageOverride> = { ...WAVE3_OVERRIDES, ...WAVE4_OVERRIDES };
+/** Wave 3 (gaps) and wave 4 (double down on ranking pages) combined; wave 4 keys are new pages. Step 2 builds on top of both. */
+const BASE_OVERRIDES: Record<string, PageOverride> = { ...WAVE3_OVERRIDES, ...WAVE4_OVERRIDES };
+export const PAGE_OVERRIDES: Record<string, PageOverride> = {
+  ...BASE_OVERRIDES,
+  ...Object.fromEntries(Object.entries(STEP2_OVERRIDES).map(([k, f]) => [k, f(BASE_OVERRIDES[k])])),
+};
