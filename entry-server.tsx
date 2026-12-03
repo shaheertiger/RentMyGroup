@@ -49,7 +49,7 @@ const blogSectionMd = (s: BlogSectionType): string => {
   switch (s.type) {
     case 'h2': return `## ${s.content}`;
     case 'h3': return `### ${s.content}`;
-    case 'p': return s.content;
+    case 'p': return s.content.replace(/\]\((\/[^)\s]*)\)/g, `](${SITE_ORIGIN}$1)`);
     case 'ul': return s.items.map((i) => `- ${i}`).join('\n');
     case 'ol': return s.items.map((i, n) => `${n + 1}. ${i}`).join('\n');
     case 'callout': return `> ${s.content}`;

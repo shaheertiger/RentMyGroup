@@ -3,7 +3,22 @@ import { ArrowRight, Clock, ChevronRight, BookOpen, Tag } from 'lucide-react';
 import { Button } from './Button.tsx';
 import { Role } from '../types.ts';
 import { getBlogPost, getRelatedPosts, blogPosts, BlogSectionType } from '../blog/posts.ts';
-import { ANCHORS, MONETIZE_PATH, ADVERTISE_PATH } from '../pseo/types.ts';
+import { ANCHORS, MONETIZE_PATH, ADVERTISE_PATH, INLINE_LINK } from '../pseo/types.ts';
+
+/** Paragraph text with inline [anchor](/path) links rendered as real <a href> links. */
+const withLinks = (text: string, onNavigate: (path: string) => void): React.ReactNode[] => {
+  const out: React.ReactNode[] = [];
+  let last = 0;
+  for (const m of text.matchAll(INLINE_LINK)) {
+    const i = m.index ?? 0;
+    if (i > last) out.push(text.slice(last, i));
+    const href = m[2];
+    out.push(<a key={i} href={href} onClick={(e) => { if (!href.startsWith('/') || e.metaKey || e.ctrlKey) return; e.preventDefault(); onNavigate(href); }} className="font-bold text-indigo-600 underline decoration-indigo-200 underline-offset-2 hover:decoration-indigo-500">{m[1]}</a>);
+    last = i + m[0].length;
+  }
+  if (last < text.length) out.push(text.slice(last));
+  return out;
+};
 
 // ─── Section renderer ─────────────────────────────────────────────────────────
 
@@ -15,7 +30,7 @@ const Section: React.FC<{ section: BlogSectionType; onOpenModal: (role: Role) =>
     return <h3 className="text-xl font-display font-black text-slate-800 tracking-tight mt-8 mb-4">{section.content}</h3>;
   }
   if (section.type === 'p') {
-    return <p className="text-slate-600 text-lg leading-relaxed font-medium mb-5">{section.content}</p>;
+    return <p className="text-slate-600 text-lg leading-relaxed font-medium mb-5">{withLinks(section.content, onNavigate)}</p>;
   }
   if (section.type === 'ul') {
     return (
