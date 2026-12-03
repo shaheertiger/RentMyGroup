@@ -372,6 +372,10 @@ export const blogPosts: BlogPostData[] = [
         content: "The most scalable approach is marketplace listing. By listing your group on Rent My Group, your inventory is visible to thousands of active advertisers searching for groups in your niche. They find you — no cold outreach required.",
       },
       {
+        type: 'p',
+        content: "It also helps to know how advertisers think about groups. Paying an admin for a post is one of the three methods in our guide to [Facebook group marketing](/guides/facebook-group-marketing), next to running a brand group and taking part in other groups. Pitch your group as the fastest of the three.",
+      },
+      {
         type: 'h2',
         content: 'Vetting and Approving Advertisers',
       },

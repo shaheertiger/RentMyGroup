@@ -3,6 +3,7 @@
 // (/monetize-facebook-group, /facebook-group-advertising, the blog posts).
 import { PseoPageData, PSEO_UPDATED } from './types.ts';
 import { hubPath, IDEAS_PATHS } from './templates.ts';
+import { facebookGroupMarketing } from './guide-marketing.ts';
 
 const crumbs = (label: string, path: string) => [
   { label: 'Home', path: '/' },
@@ -173,6 +174,7 @@ const advertiseInFacebookGroups: PseoPageData = {
       'Read the rules. Groups that allow promotion usually have a promo day or a "contact admin for ads" rule.',
       'Shortlist five to ten groups and contact admins with a specific, relevant offer.',
     ] },
+    { type: 'p', content: 'Sponsored posts are one of three ways to use groups. For the full picture (building your own group, taking part in niche groups and paying admins), read our guide to [Facebook group marketing](/guides/facebook-group-marketing).' },
     { type: 'h2', content: 'What to ask a group admin' },
     { type: 'ul', items: [
       'How many members saw or engaged with recent posts?',
@@ -293,7 +295,7 @@ const advertiseInWhatsAppGroups: PseoPageData = {
   updated: PSEO_UPDATED,
 };
 
-const guides = [promoteFacebookGroup, makeMoneyQuestion, advertiseInFacebookGroups, postInFacebookGroups, advertiseInWhatsAppGroups];
+const guides = [facebookGroupMarketing, promoteFacebookGroup, makeMoneyQuestion, advertiseInFacebookGroups, postInFacebookGroups, advertiseInWhatsAppGroups];
 
 const guidesIndex: PseoPageData = {
   path: '/guides',
@@ -306,7 +308,7 @@ const guidesIndex: PseoPageData = {
   breadcrumbs: [{ label: 'Home', path: '/' }, { label: 'Guides', path: '/guides' }],
   blocks: [
     { type: 'links', heading: 'For group owners', links: [promoteFacebookGroup, makeMoneyQuestion].map((g) => ({ label: g.h1, path: g.path, desc: g.metaDescription })) },
-    { type: 'links', heading: 'For advertisers', links: [advertiseInFacebookGroups, advertiseInWhatsAppGroups, postInFacebookGroups].map((g) => ({ label: g.h1, path: g.path, desc: g.metaDescription })) },
+    { type: 'links', heading: 'For advertisers', links: [facebookGroupMarketing, advertiseInFacebookGroups, advertiseInWhatsAppGroups, postInFacebookGroups].map((g) => ({ label: g.h1, path: g.path, desc: g.metaDescription })) },
     { type: 'links', heading: 'Free resources', links: [{ label: 'Group descriptions, rules, and welcome messages', path: '/templates' }, { label: 'Step-by-step group how-to guides', path: '/how-to' }] },
   ],
   faq: [],

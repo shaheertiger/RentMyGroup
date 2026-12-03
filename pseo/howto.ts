@@ -404,7 +404,7 @@ const guides: HowTo[] = [
       ['Can my Facebook friends see what groups I am in?', 'They can see public groups you belong to if the groups section of your profile is visible to them. Membership of private groups is not shown to people outside the group. Hide groups from your profile to keep your list private.'],
       ['Do people get notified when I join a Facebook group?', 'Facebook can show a public group join in friends\' feeds or notifications. Joining a private group is not shared with people outside it.'],
     ],
-    links: [{ label: 'How to post anonymously in a Facebook group', path: T('facebook', 'anonymous') }, { label: 'Private vs public Facebook groups', path: T('facebook', 'private-public') }],
+    links: [{ label: 'How to post anonymously in a Facebook group', path: T('facebook', 'anonymous') }, { label: 'Private vs public Facebook groups', path: T('facebook', 'private-public') }, { label: 'How to use Facebook groups for marketing', path: '/guides/facebook-group-marketing' }],
   },
 
   // ─── WhatsApp ──────────────────────────────────────────────────────────────
@@ -1063,6 +1063,9 @@ function buildPlatformHub(p: HowToPlatform): PseoPageData {
     breadcrumbs: [{ label: 'Home', path: '/' }, { label: 'How-To', path: '/how-to' }, { label: P, path: `/how-to/${p}` }],
     blocks: [
       { type: 'links', links: list.map((g) => ({ label: g.h1, path: T(g.platform, g.slug), desc: g.answer.split('. ')[0] + '.' })) },
+      ...(p === 'facebook'
+        ? [{ type: 'p' as const, content: 'Using groups for a business? Read [how to use Facebook groups for marketing](/guides/facebook-group-marketing): your own group, other people\'s groups, and sponsored posts.' }]
+        : []),
       ...(p === 'facebook' || p === 'whatsapp'
         ? [{ type: 'links' as const, heading: 'Free templates', links: [
             { label: `${P} group description templates`, path: hubPath(p, 'description') },
